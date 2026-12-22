@@ -1,9 +1,8 @@
 // Millimetre-scale handset. The poster shows the neutral pose of its idle motion.
 (() => {
   const device = document.querySelector('.device')
-  const canvas = device.querySelector('canvas')
+  const canvas = device.querySelector('.model')
   const motion = matchMedia('(prefers-reduced-motion: no-preference)')
-  if (!motion.matches || location.protocol === 'file:' || !device.getAnimations) return
 
   const vertexSource = `
     attribute vec3 position;
@@ -203,38 +202,17 @@
     }
   }
 
-  // Localized cover UI. The dial, status bar and controls use the same
-  // artwork as the dark timer in the gallery.
-  function displayTexture(timer) {
-    const face = document.createElement('canvas')
-    // Power-of-two dimensions allow mipmaps on WebGL 1 during the spin.
-    face.width = 1024
-    face.height = 2048
-    const ctx = face.getContext('2d')
-    ctx.scale(face.width / 391, face.height / 847)
-    const slice = (y, height) => ctx.drawImage(timer, 0,y,391,height, 0,y,391,height)
-    ctx.fillStyle = '#1b1b1b'
-    ctx.fillRect(0,0,391,847)
-    slice(0, 76)
-    slice(162, 685)
-    ctx.fillStyle = '#242424'
-    ctx.fillRect(100,190,147,25)
-    ctx.fillRect(171,628,57,32)
-    ctx.fillRect(38,784,316,15)
-    ctx.textAlign = 'center'
-    function label(value, x, y, font, color = '#fff') {
-      ctx.font = font
-      ctx.fillStyle = color
-      ctx.fillText(value, x, y)
-    }
-    label('Проект в работе!', 196, 128, 'bold 23px Arial', '#958efe')
-    label('Среда, 12 ноября', 196, 150, '16px Arial')
-    label('SaaS анимация', 175, 209, '16px Arial')
-    label('Стоп', 196, 651, 'bold 16px Arial', '#cbc7ff')
-    const tabs = ['Главная','Проекты','Чаты','Финансы','Профиль']
-    tabs.forEach((value,i) =>
-      label(value, 62+i*67, 795, 'bold 10px Arial', i === 0 ? '#fff' : '#666'))
-    return face
+  // Project CSS controls onto the same plane as the WebGL display. When WebGL
+  // is unavailable this transform also places the live canvas over the poster.
+  function project(element, {rotation:m,offset}, zoom) {
+    const x = 66/391, y = 143/847, z = 4.5
+    const matrix = [
+       zoom*m[0]*x, -zoom*m[1]*x, 0, -m[2]*x/1030,
+      -zoom*m[3]*y,  zoom*m[4]*y, 0,  m[5]*y/1030,
+      0, 0, 1, 0,
+       zoom*(m[6]*z + offset[0]), -zoom*(m[7]*z + offset[1]), 0, 1-(m[8]*z+offset[2])/1030
+    ]
+    element.style.transform = 'matrix3d(' + matrix.join(',') + ')'
   }
 
   function renderer(gl, timer) {
@@ -259,15 +237,19 @@
       gl.vertexAttribPointer(location, size, gl.FLOAT, false, stride*4, offset*4)
     }
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
-    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, displayTexture(timer))
-    gl.generateMipmap(gl.TEXTURE_2D)
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
+    gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, timer.canvas.width, timer.canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
     gl.enable(gl.DEPTH_TEST)
     const rotation = gl.getUniformLocation(program, 'rotation')
     const offset = gl.getUniformLocation(program, 'offset')
+    let version = -1
     return ({rotation:matrix, offset:shift}) => {
+      if (version !== timer.version) {
+        gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, timer.canvas)
+        version = timer.version
+      }
       gl.uniformMatrix3fv(rotation, false, matrix)
       gl.uniform3fv(offset, shift)
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
@@ -275,15 +257,12 @@
     }
   }
 
-  const entrance = device.getAnimations()[0]
-  if (!entrance) return
-  const { delay, duration } = entrance.effect.getTiming()
-  const still = device.querySelector('img')
-  const transitions = [entrance, ...document.querySelector('.cover-wave').getAnimations(),
-    ...document.querySelector('.cover h1').getAnimations({ subtree:true })]
-  // Keep the first frame below the fold while the GPU and texture warm up.
-  // The navigation remains usable even on a slow connection.
-  let started = entrance.currentTime > delay
+  const entrance = device.getAnimations?.()[0]
+  const timing = entrance?.effect.getTiming()
+  const transitions = entrance ? [entrance, ...document.querySelector('.cover-wave').getAnimations(),
+    ...document.querySelector('.cover h1').getAnimations({ subtree:true })] : []
+  // Warm up the display below the fold. A slow connection must not block the cover.
+  let started = !entrance || entrance.currentTime > timing.delay
   if (!started) transitions.forEach(animation => {
     animation.pause()
     animation.currentTime = 0
@@ -296,72 +275,98 @@
     })
   }
   const timeout = setTimeout(start, 1100)
+  const neutral = {rotation:orientation(29,-14,-2.55), offset:[0,0,0]}
 
-  async function prepare() {
-    const timer = new Image()
-    timer.src = 'screens/dark-timer.png'
-    await timer.decode()
-    // A cached CSS file can start before the script or the timer texture arrives.
-    // In that case join the float after the CSS rise instead of replaying it.
-    const late = started
-    if (late) await entrance.finished
-    if (!motion.matches) return
-    const gl = canvas.getContext('webgl', { alpha:true, antialias:true, powerPreference:'low-power' })
-    if (!gl) return
+  function run(artwork) {
+    const timer = new TimerDisplay(device.querySelector('.timer-display'), artwork, wake)
+    let gl, draw, zoom, frame, tick, lastTime, seconds = 0, visible = true
     function resize() {
+      zoom = device.offsetWidth / 107
+      project(timer.element, neutral, zoom)
+      if (!gl) return
       const density = Math.min(8, Math.ceil(device.offsetHeight * devicePixelRatio * 1.3 / 186))
       if (canvas.width === 107*density) return
       canvas.width = 107 * density
       canvas.height = 186 * density
       gl.viewport(0,0,canvas.width,canvas.height)
     }
-    resize()
-    const draw = renderer(gl, timer)
-    if (!draw) return
-    let visible = true, frame, lastTime, seconds = 0
-    function animate(now) {
-      const progress = Math.max(0, Math.min(1, (entrance.currentTime - delay) / duration))
-      frame = requestAnimationFrame(animate)
-      // Cap the continuous render on high-refresh screens. Pause the idle
-      // clock outside the viewport so the phone never jumps on return.
+
+    function paint(now) {
+      const elapsed = entrance && entrance.playState !== 'idle'
+        ? (entrance.currentTime - timing.delay) / timing.duration : 1
+      const progress = Math.max(0, Math.min(1, elapsed))
+      const animate = motion.matches
+      const disabled = animate && progress < .78
+      if (timer.button.disabled !== disabled) timer.button.disabled = disabled
+      if (animate && (draw || timer.running || disabled)) frame = requestAnimationFrame(paint)
       if (progress === 1 && now - lastTime < 15) return
       if (lastTime != null) seconds += Math.min(now - lastTime, 80) / 1000
       lastTime = now
-      draw(pose(progress, seconds))
+      timer.draw(now, animate)
+      if (draw && animate) {
+        const transform = pose(progress, seconds)
+        draw(transform)
+        project(timer.element, transform, zoom)
+      }
+      // With reduced motion the digits still count, but there is no continuous loop.
+      if (!animate && timer.running) {
+        tick = setTimeout(wake, Math.ceil(1000 * (1 - timer.elapsed(now)%1)))
+      }
     }
-    function update() {
+
+    function wake() {
       cancelAnimationFrame(frame)
+      clearTimeout(tick)
       lastTime = null
-      if (visible && !document.hidden) frame = requestAnimationFrame(animate)
+      if (visible && !document.hidden) paint(performance.now())
     }
-    const observer = new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting
-      update()
+
+    function setMode() {
+      resize()
+      timer.lastDraw = null
+      device.classList.toggle('rendering', !!draw && motion.matches)
+      wake()
+    }
+
+    if (motion.matches && location.protocol !== 'file:') {
+      try {
+        gl = canvas.getContext('webgl', { alpha:true, antialias:true, powerPreference:'low-power' })
+        if (gl) draw = renderer(gl, timer)
+      } catch {
+        // The same live canvas remains available on the stationary model.
+        draw = null
+      }
+    }
+    canvas.addEventListener('webglcontextlost', () => {
+      draw = gl = null
+      setMode()
     })
-    function stop() {
-      observer.disconnect()
-      cancelAnimationFrame(frame)
-      document.removeEventListener('visibilitychange', update)
-      window.removeEventListener('resize', resize)
-      motion.removeEventListener('change', stop)
-      canvas.removeEventListener('webglcontextlost', stop)
-      device.classList.remove('rendering')
-      if (!gl.isContextLost()) gl.getExtension('WEBGL_lose_context')?.loseContext()
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(([entry]) => {
+        visible = entry.isIntersecting
+        wake()
+      })
+      observer.observe(device.closest('.cover'))
     }
-    observer.observe(device.closest('.cover'))
-    document.addEventListener('visibilitychange', update)
+    document.addEventListener('visibilitychange', wake)
     window.addEventListener('resize', resize)
-    motion.addEventListener('change', stop)
-    canvas.addEventListener('webglcontextlost', stop)
-    draw(pose(late ? 1 : 0, 0))
-    device.classList.add('rendering')
-    update()
-    return true
+    motion.addEventListener('change', setMode)
+    setMode()
+    timer.element.hidden = false
   }
+
   async function begin() {
+    const artwork = new Image()
+    artwork.src = 'screens/dark-timer.png'
     try {
-      const ready = await prepare().catch(() => false)
-      if (!ready) await still.decode().catch(() => {})
+      await Promise.all([
+        artwork.decode(),
+        document.fonts.load('500 64px Geologica').catch(() => {})
+      ])
+      if (started && entrance?.playState === 'running') await entrance.finished.catch(() => {})
+      run(artwork)
+    } catch (error) {
+      console.warn('Using the English timer poster.', error)
     } finally {
       clearTimeout(timeout)
       start()
