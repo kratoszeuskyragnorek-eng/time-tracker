@@ -279,7 +279,7 @@
   if (!entrance) return
   const { delay, duration } = entrance.effect.getTiming()
   const still = device.querySelector('img')
-  const transitions = [entrance, ...document.querySelector('.activity').getAnimations(),
+  const transitions = [entrance, ...document.querySelector('.cover-wave').getAnimations(),
     ...document.querySelector('.cover h1').getAnimations({ subtree:true })]
   // Keep the first frame below the fold while the GPU and texture warm up.
   // The navigation remains usable even on a slow connection.

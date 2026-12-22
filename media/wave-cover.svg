@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -1 3969.028 376" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="wash" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="375">
+      <stop stop-color="#b677ff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#999" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <!-- The two troughs at x=443.586 and 2428.1 in wave-scope.svg bound one period. -->
+  <path fill="url(#wash)" d="M0 131.851
+    c258.452 0 258.452 -110.84 516.904 -110.84
+    c258.45 0 258.45 110.84 516.9 110.84
+    c204.21 0 296.31 -129.056 433.8 -131.717
+    c258.45 -5.003 258.45 131.717 516.91 131.717
+    c258.452 0 258.452 -110.84 516.904 -110.84
+    c258.45 0 258.45 110.84 516.9 110.84
+    c204.21 0 296.31 -129.056 433.8 -131.717
+    c258.45 -5.003 258.45 131.717 516.91 131.717
+    V375 H0 Z"/>
+</svg>
