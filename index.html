@@ -10,8 +10,8 @@
   <link rel="icon" href="media/app.svg">
   <link rel="preload" href="type/urbanist-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="screens/dark-timer.png" as="image">
-  <link rel="stylesheet" href="case.css?v=5">
-  <link rel="stylesheet" href="cover.css?v=5">
+  <link rel="stylesheet" href="case.css?v=6">
+  <link rel="stylesheet" href="cover.css?v=6">
   <script defer src="timer.js"></script>
   <script defer src="cover.js?v=6"></script>
   <script defer src="case.js"></script>
@@ -22,7 +22,7 @@
   <div class="research">
     <header class="cover">
       <div class="cover-wave ornament" aria-hidden="true">
-        <img src="media/wave-cover.svg" alt="">
+        <img src="media/wave-cover.svg" class="traveling-wave" alt="">
       </div>
       <nav aria-label="Case sections">
         <a href="#overview">Overview</a>
@@ -59,11 +59,12 @@
         <p data-in>The project follows the Double Diamond, from user research<br> and benchmarking to defining the problem, designing the UI<br> and user flows, and delivering light and dark screens.</p>
       </header>
       <div class="timeline">
-        <img loading="lazy" decoding="async" src="media/scope-line.svg" alt="" class="pos ornament" style="--x:754;--y:361;--w:307;--h:201">
         <img loading="lazy" decoding="async" src="media/diamond.svg" alt="" class="pos ornament sweep" style="--x:51;--y:0;--w:1805;--h:1282">
         <img loading="lazy" decoding="async" src="media/glow.svg" alt="" class="pos ornament bloom" style="--x:682;--y:303;--w:543;--h:556">
         <img loading="lazy" decoding="async" src="media/halo.svg" alt="" class="pos ornament bloom" style="--x:558;--y:412;--w:803;--h:303">
-        <img loading="lazy" decoding="async" src="media/wave-scope.svg" alt="" class="pos ornament bloom" style="--x:-244;--y:340;--w:2945;--h:695">
+        <div class="scope-wave ornament bloom" aria-hidden="true">
+          <img loading="lazy" decoding="async" src="media/wave-scope.svg?v=2" class="traveling-wave" alt="">
+        </div>
         <nav aria-label="Project stages">
           <a data-in style="--i:0" href="#personas">Research</a>
           <a data-in style="--i:1" href="#benchmark">Benchmark</a>

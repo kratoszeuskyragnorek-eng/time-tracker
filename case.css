@@ -45,6 +45,20 @@ section, header, .research, .product, .pos, .lighting { position:relative }
   height:calc(var(--h)*var(--u));
 }
 .ornament { pointer-events:none; user-select:none }
+/* Two identical periods share one continuous outline. The still shows the
+   same phase as the first animated frame, one tenth of a period in. */
+.traveling-wave {
+  width:200%;
+  height:100%;
+  transform:translateX(-45%);
+}
+@media (prefers-reduced-motion:no-preference) {
+  .traveling-wave { animation:wave-travel 16s -1.6s linear infinite }
+  @keyframes wave-travel {
+    from { transform:translateX(-50%) }
+    to { transform:translateX(0) }
+  }
+}
 .research, .dark {
   --grid:radial-gradient(circle, #bc91ee27 .75px, transparent 1.15px) center top / var(--step) var(--step);
   --step:clamp(16px,1.56cqw,26px);
@@ -127,6 +141,20 @@ em { font-style:normal; color:var(--accent) }
 }
 .scope h2::after { top:auto; bottom:-.21em }
 .timeline { position:absolute; inset:0 0 auto; height:calc(1282*var(--u)); font-family:var(--system) }
+/* Keep the violet glow centered while the outline travels. */
+.scope-wave {
+  position:absolute;
+  top:calc(339*var(--u));
+  left:calc(50% - 50cqw);
+  width:100cqw;
+  height:calc(696*var(--u));
+  overflow:clip;
+  mask-image:radial-gradient(ellipse 127% 99% at 47.4% 0, black, transparent);
+}
+.scope-wave img {
+  width:206.72%;
+  width:round(up, 206.72%, 2px);
+}
 .timeline nav { position:absolute; left:7.2%; top:40.64%; width:84.91%; display:grid; grid-template-columns:189fr 256fr 328fr 256fr 189fr; gap:6.32% }
 .timeline a {
   display:grid; place-items:center; border-radius:999px;
@@ -378,6 +406,7 @@ dialog button:hover { color:white; background:#544ce5 }
   .scope { padding:24px 0 120px }
   .scope p { margin-top:30px }
   .timeline { position:relative; margin:10px auto 20px; height:65cqw }
+  .scope-wave { top:clamp(3cqw, 16cqw - 44px, 10cqw); height:45cqw }
   .timeline nav { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:center; left:4%; width:92%; top:44%; translate:0 -50% }
   .timeline a { font-size:clamp(12px,2.65cqw,18px); height:3em; padding-inline:1.12em }
   .phases { position:relative; left:auto; width:88%; margin:auto; grid-template-columns:repeat(2,1fr); gap:28px 4% }
