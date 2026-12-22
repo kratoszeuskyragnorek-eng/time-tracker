@@ -207,10 +207,30 @@
   }
 
   const entrance = device.getAnimations()[0]
-  if (!entrance) return
-  const timer = new Image()
-  timer.onload = () => {
-    if (entrance.playState === 'finished' || !motion.matches) return
+  if (!entrance || entrance.currentTime > entrance.effect.getTiming().delay) return
+  const still = device.querySelector('img')
+  const transitions = [entrance, ...document.querySelector('.cover h1').getAnimations({ subtree:true })]
+  // Keep the first frame below the fold while the GPU and texture warm up.
+  // The navigation remains usable even on a slow connection.
+  transitions.forEach(animation => {
+    animation.pause()
+    animation.currentTime = 0
+  })
+  let started = false
+  function start() {
+    if (started) return
+    started = true
+    if (motion.matches) transitions.forEach(animation => {
+      if (animation.playState !== 'idle') animation.play()
+    })
+  }
+  const timeout = setTimeout(start, 1100)
+
+  async function prepare() {
+    const timer = new Image()
+    timer.src = 'screens/dark-timer.png'
+    await timer.decode()
+    if (started || !motion.matches) return
     const density = Math.min(8, Math.ceil(device.offsetHeight * devicePixelRatio * 1.2 / 186))
     canvas.width = 107 * density
     canvas.height = 186 * density
@@ -218,7 +238,6 @@
     if (!gl) return
     const draw = renderer(gl, timer)
     if (!draw) return
-    const still = device.querySelector('img')
     const { delay, duration } = entrance.effect.getTiming()
     function finish() {
       device.classList.remove('rendering')
@@ -235,7 +254,17 @@
       if (t < 1) requestAnimationFrame(animate)
       else still.decode().then(finish, () => {})
     }
-    requestAnimationFrame(animate)
+    animate()
+    return true
   }
-  timer.src = 'screens/dark-timer.png'
+  async function begin() {
+    try {
+      const ready = await prepare().catch(() => false)
+      if (!ready) await still.decode().catch(() => {})
+    } finally {
+      clearTimeout(timeout)
+      start()
+    }
+  }
+  begin()
 })()
