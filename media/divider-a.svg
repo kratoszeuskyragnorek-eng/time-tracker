@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="3" height="888" viewBox="0 0 3 888" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Post Processing / Dashed column divider" d="M1.5 0V8.88M1.5 888V879.12M1.5 26.64V44.4M1.5 62.16V79.92M1.5 97.68V115.44M1.5 133.2V150.96M1.5 168.72V186.48M1.5 204.24V222M1.5 239.76V257.52M1.5 275.28V293.04M1.5 310.8V328.56M1.5 346.32V364.08M1.5 381.84V399.6M1.5 417.36V435.12M1.5 452.88V470.64M1.5 488.4V506.16M1.5 523.92V541.68M1.5 559.44V577.2M1.5 594.96V612.72M1.5 630.48V648.24M1.5 666V683.76M1.5 701.52V719.28M1.5 737.04V754.8M1.5 772.56V790.32M1.5 808.08V825.84M1.5 843.6V861.36" stroke-width="3" stroke="url(#paint0_linear_0_4)" stroke-opacity="0.41"/>
+<defs>
+<linearGradient id="paint0_linear_0_4" x1="182.951" y1="1210" x2="125.614" y2="-508.922" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FFE5E5"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

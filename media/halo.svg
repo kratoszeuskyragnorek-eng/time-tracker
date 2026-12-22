@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="803" height="303" viewBox="0 0 803 303" fill="none" xmlns="http://www.w3.org/2000/svg">
+<ellipse id="Process stages / Violet halo" cx="401.5" cy="151.5" rx="401.5" ry="151.5" fill="url(#paint0_radial_0_10)"/>
+<defs>
+<radialGradient id="paint0_radial_0_10" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(401.5 151.5) scale(401.5 151.5)">
+<stop stop-color="#893BFC" stop-opacity="0.529412"/>
+<stop offset="0.46" stop-color="#7A36ED" stop-opacity="0.298039"/>
+<stop offset="0.78" stop-color="#702EDA" stop-opacity="0.0784314"/>
+<stop offset="1" stop-color="#702EDA" stop-opacity="0"/>
+</radialGradient>
+</defs>
+</svg>

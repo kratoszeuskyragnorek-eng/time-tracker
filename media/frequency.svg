@@ -1,0 +1,11 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="258" height="24" viewBox="0 0 258 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Progress / 75%">
+<path id="Track" d="M0 12C0 8.68629 2.68629 6 6 6H252C255.314 6 258 8.68629 258 12V12C258 15.3137 255.314 18 252 18H6C2.68629 18 0 15.3137 0 12V12Z" fill="#25243D"/>
+<path id="Value" d="M0 12C0 8.68629 2.68629 6 6 6H187C190.314 6 193 8.68629 193 12V12C193 15.3137 190.314 18 187 18H5.99999C2.68629 18 0 15.3137 0 12V12Z" fill="url(#paint0_linear_0_43)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_43" x1="0" y1="12" x2="193" y2="12" gradientUnits="userSpaceOnUse">
+<stop stop-color="#8668FF"/>
+</linearGradient>
+</defs>
+</svg>

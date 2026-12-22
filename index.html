@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09060d">
+  <title>Time Tracker — Mobile app design | Lex Guardian</title>
+  <meta name="description" content="A time-tracking app for students and developers. Follow the design from user interviews to the timer, project workflows and 40 light and dark screens.">
+  <meta property="og:image" content="https://kratoszeuskyragnorek-eng.github.io/time-tracker/media/cover.png">
+  <link rel="icon" href="media/app.svg">
+  <link rel="preload" href="type/manrope.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="case.css">
+  <script defer src="case.js"></script>
+</head>
+<body>
+<a class="skip" href="#scope">Jump to project navigation</a>
+<main id="top">
+  <div class="research">
+    <div class="lighting ornament" aria-hidden="true">
+      <i class="pos" style="--x:0;--y:-1339;--w:1920;--h:13429;opacity:1;background:linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.08) 4.2895%, rgba(0, 0, 0, 0.28) 8.311%, rgba(0, 0, 0, 0.1) 12.869%, rgba(0, 0, 0, 0.26) 17.962%, rgba(0, 0, 0, 0.06) 23.592%, rgba(0, 0, 0, 0.12) 28.418%, rgba(0, 0, 0, 0.28) 33.512%, rgba(0, 0, 0, 0.1) 39.41%, rgba(0, 0, 0, 0.24) 44.236%, rgba(0, 0, 0, 0.03) 48.794%, rgba(0, 0, 0, 0.14) 54.155%, rgba(0, 0, 0, 0.28) 58.981%, rgba(0, 0, 0, 0.09) 64.075%, rgba(0, 0, 0, 0.25) 69.437%, rgba(0, 0, 0, 0.08) 75.603%, rgba(0, 0, 0, 0.25) 79.625%, rgba(0, 0, 0, 0.14) 84.719%, rgba(0, 0, 0, 0.23) 90.349%, rgba(0, 0, 0, 0.1) 94.906%, rgba(0, 0, 0, 0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:807;--w:1920;--h:1308;opacity:0.57;background:radial-gradient(135.42% 50% at 4.17% 50%, rgba(172,106,245,0.2881) 0%, rgba(172,106,245,0.24488) 25%, rgba(172,106,245,0.13252) 55.00000000000001%, rgba(172,106,245,0.034572) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:1722;--w:1920;--h:1474;opacity:0.31;background:radial-gradient(122.4% 50% at 107.81% 50%, rgba(172,106,245,0.25242) 0%, rgba(172,106,245,0.21456) 25%, rgba(172,106,245,0.11611) 55.00000000000001%, rgba(172,106,245,0.030291) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:2951;--w:1920;--h:1658;opacity:0.56;background:radial-gradient(145.83% 50% at -11.46% 50%, rgba(172,106,245,0.31803) 0%, rgba(172,106,245,0.27032) 25%, rgba(172,106,245,0.14629) 55.00000000000001%, rgba(172,106,245,0.038163) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:3934;--w:1920;--h:1529;opacity:0.44;background:radial-gradient(127.6% 50% at 104.69% 50%, rgba(172,106,245,0.30186) 0%, rgba(172,106,245,0.25658) 25%, rgba(172,106,245,0.13885) 55.00000000000001%, rgba(172,106,245,0.036223) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:4842;--w:1920;--h:1621;opacity:0.38;background:radial-gradient(140.63% 50% at 4.17% 50%, rgba(172,106,245,0.34) 0%, rgba(172,106,245,0.289) 25%, rgba(172,106,245,0.1564) 55.00000000000001%, rgba(172,106,245,0.0408) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:-287;--y:6092;--w:2207;--h:1363;opacity:1;background:radial-gradient(125% 50% at 100% 50%, rgba(172,106,245,0.11705) 0%, rgba(172,106,245,0.099493) 25%, rgba(172,106,245,0.053843) 55.00000000000001%, rgba(172,106,245,0.014046) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:7107;--w:1920;--h:1326;opacity:0.4;background:radial-gradient(140.63% 50% at 75% 50%, rgba(172,106,245,0.354) 0%, rgba(172,106,245,0.3009) 25%, rgba(172,106,245,0.16284) 55.00000000000001%, rgba(172,106,245,0.04248) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:7799;--w:1920;--h:1713;opacity:0.42;background:radial-gradient(143.23% 50% at -5.21% 50%, rgba(172,106,245,0.29527) 0%, rgba(172,106,245,0.25098) 25%, rgba(172,106,245,0.13582) 55.00000000000001%, rgba(172,106,245,0.035432) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:9305;--w:1920;--h:2616;opacity:0.86;background:radial-gradient(143.23% 50% at 109.9% 50%, rgba(172,106,245,0.27394) 0%, rgba(172,106,245,0.23285) 25%, rgba(172,106,245,0.12601) 55.00000000000001%, rgba(172,106,245,0.032873) 80%, rgba(172,106,245,0) 100%)"></i>
+    </div>
+    <header class="cover">
+      <h1 class="sr">Time Tracker — Mobile app design</h1>
+      <img src="media/cover.png" width="1200" height="1012" fetchpriority="high" alt="Time Tracker’s violet hourglass on a phone lying on a cutting mat">
+    </header>
+    <section class="overview" id="overview">
+      <img loading="lazy" decoding="async" src="media/open-quote.svg" alt="" class="quote" data-in="scale">
+      <h2 data-in>Overview</h2>
+      <p data-lines>People want to understand where their work time goes, but tracking itself often creates additional work. The design challenge is to recover <span><img loading="lazy" decoding="async" src="media/clock.svg" alt=""></span> missed time and review <span><img loading="lazy" decoding="async" src="media/totals.svg" alt=""></span> project totals without repeatedly <span><img loading="lazy" decoding="async" src="media/flow.svg" alt=""></span> interrupting the work itself.</p>
+      <img loading="lazy" decoding="async" src="media/close-quote.svg" alt="" class="quote" data-in="scale">
+    </section>
+    <section id="scope" class="scope">
+      <header class="intro">
+        <h2 data-in>Project <em>scope</em></h2>
+        <p data-in>The project follows the Double Diamond, from user research<br> and benchmarking to defining the problem, designing the UI<br> and user flows, and delivering light and dark screens.</p>
+      </header>
+      <div class="timeline">
+        <img loading="lazy" decoding="async" src="media/scope-line.svg" alt="" class="pos ornament" style="--x:754;--y:361;--w:307;--h:201">
+        <img loading="lazy" decoding="async" src="media/diamond.svg" alt="" class="pos ornament sweep" style="--x:51;--y:0;--w:1805;--h:1282">
+        <img loading="lazy" decoding="async" src="media/glow.svg" alt="" class="pos ornament bloom" style="--x:682;--y:303;--w:543;--h:556">
+        <img loading="lazy" decoding="async" src="media/halo.svg" alt="" class="pos ornament bloom" style="--x:558;--y:412;--w:803;--h:303">
+        <img loading="lazy" decoding="async" src="media/wave-scope.svg" alt="" class="pos ornament bloom" style="--x:-244;--y:340;--w:2945;--h:695">
+        <nav aria-label="Project stages">
+          <a data-in style="--i:0" href="#personas">Research</a>
+          <a data-in style="--i:1" href="#benchmark">Benchmark</a>
+          <a data-in style="--i:2" href="#problem">Problem &amp; solution</a>
+          <a data-in style="--i:3" href="#design">Design &amp; flows</a>
+          <a data-in style="--i:4" href="#screens">Screens</a>
+        </nav>
+      </div>
+      <div class="phases">
+        <div data-in style="--i:0">
+          <h3><span>1</span> Discover</h3>
+          <ul><li>User personas</li><li>Participant insights</li><li>Benchmark</li></ul>
+        </div>
+        <div data-in style="--i:1">
+          <h3><span>2</span> Define</h3>
+          <ul><li>Problem statement</li><li>Design priorities</li><li>Solution direction</li></ul>
+        </div>
+        <div data-in style="--i:2">
+          <h3><span>3</span> Develop</h3>
+          <ul><li>Design system</li><li>Feature design</li><li>User flow</li></ul>
+        </div>
+        <div data-in style="--i:3">
+          <h3><span>4</span> Deliver</h3>
+          <ul><li>Interaction states</li><li>Light &amp; dark themes</li><li>Final screens</li></ul>
+        </div>
+      </div>
+    </section>
+    <section id="personas">
+      <header class="intro">
+        <h2 data-in>User <em>personas</em></h2>
+        <p data-in>Nastya and Nikita represent two key usage patterns.<br> Their personas bring the participants’ challenges with<br> missed time, short tasks and reporting into the design process.</p>
+      </header>
+      <article class="persona student">
+        <div class="guides ornament" aria-hidden="true" data-in="scale">
+          <i></i><i></i><i></i><i></i>
+          <img loading="lazy" decoding="async" src="media/student-line.svg" alt="" class="pos " style="--x:184;--y:136;--w:794;--h:1"><img loading="lazy" decoding="async" src="media/student-rule.svg" alt="" class="pos " style="--x:184;--y:213;--w:547;--h:1">
+          <img loading="lazy" decoding="async" src="media/wave-student.svg" alt="" class="pos " style="--x:-70;--y:445;--w:2073;--h:489">
+        </div>
+        <h3 data-in>The <em>Student</em></h3>
+        <div class="name" data-in><img loading="lazy" decoding="async" src="media/search.svg" alt="">Nastya<img loading="lazy" decoding="async" src="media/clear.svg" alt=""></div>
+        <div class="traits" data-in>20 years old <i></i> University student <i></i> Front-end developer<img loading="lazy" decoding="async" src="media/chevron.svg" alt=""></div>
+        <div class="portrait">
+          <img loading="lazy" decoding="async" src="media/nastya.png" alt="Nastya" class="photo" data-in="portrait">
+          <span data-in="scale"><img loading="lazy" decoding="async" src="media/picture.svg" alt=""></span>
+        </div>
+        <div class="about">
+          <h4 data-in>About her</h4>
+          <p data-lines>A 20-year-old university student exploring front-end development. She enjoys mobile development, reads productivity blogs and listens to podcasts while studying. She uses a time tracker to stay focused, especially when preparing for exams.</p>
+          <div class="metric" data-in>
+            <div><img loading="lazy" decoding="async" src="media/frequency-label.svg" alt="Example frequency"><img loading="lazy" decoding="async" src="media/frequency.svg" alt="" class="bar sweep"></div>
+            <div><img loading="lazy" decoding="async" src="media/frequency-number.svg" alt="3–5×"><img loading="lazy" decoding="async" src="media/frequency-unit.svg" alt="times a day"></div>
+          </div>
+          <div class="metric" data-in>
+            <div><img loading="lazy" decoding="async" src="media/session-label.svg" alt="Example session"><img loading="lazy" decoding="async" src="media/session.svg" alt="" class="bar sweep"></div>
+            <div><img loading="lazy" decoding="async" src="media/session-number.svg" alt="25 min"><img loading="lazy" decoding="async" src="media/session-unit.svg" alt="typical session"></div>
+          </div>
+        </div>
+        <div class="pains">
+          <h4 data-in>Pain points</h4>
+          <ul>
+            <li data-in style="--i:0"><img loading="lazy" decoding="async" src="media/target.svg" alt="">Frequent distractions</li>
+            <li data-in style="--i:1"><img loading="lazy" decoding="async" src="media/pie.svg" alt="">Unclear time breakdown</li>
+            <li data-in style="--i:2"><img loading="lazy" decoding="async" src="media/repeat.svg" alt="">Inconsistent routine</li>
+          </ul>
+        </div>
+      </article>
+      <article class="persona developer">
+        <div class="guides ornament" aria-hidden="true" data-in="scale">
+          <img loading="lazy" decoding="async" src="media/guides.svg" alt="" class="pos " style="--x:0;--y:52;--w:1920;--h:1030">
+          <img loading="lazy" decoding="async" src="media/dev-line.svg" alt="" class="pos " style="--x:942;--y:90;--w:794;--h:1"><img loading="lazy" decoding="async" src="media/dev-rule.svg" alt="" class="pos " style="--x:1007;--y:167;--w:729;--h:1">
+          <img loading="lazy" decoding="async" src="media/wave-developer.svg" alt="" class="pos tilt" style="--x:-70;--y:464;--w:2073;--h:489">
+        </div>
+        <h3 data-in>The <em>Developer</em></h3>
+        <div class="name" data-in><img loading="lazy" decoding="async" src="media/search-alt.svg" alt="">Nikita<img loading="lazy" decoding="async" src="media/clear-alt.svg" alt=""></div>
+        <div class="traits" data-in>19 years old <i></i> University student <i></i> Back-end development<img loading="lazy" decoding="async" src="media/chevron-alt.svg" alt=""></div>
+        <div class="portrait">
+          <img loading="lazy" decoding="async" src="media/nikita.png" alt="Nikita" class="photo" data-in="portrait">
+          <span data-in="scale"><img loading="lazy" decoding="async" src="media/picture-alt.svg" alt=""></span>
+        </div>
+        <div class="about">
+          <h4 data-in>About him</h4>
+          <p data-lines>A 19-year-old university student learning back-end development. He switches between coding tasks and needs to recover untracked time. He values clear project context, manual time editing and control over stored activity data.</p>
+          <div class="metric" data-in>
+            <div>Example frequency<img loading="lazy" decoding="async" src="media/frequency-dev.svg" alt="" class="bar sweep"></div>
+            <div><strong>4–6×</strong> times a day</div>
+          </div>
+          <div class="metric" data-in>
+            <div>Example session<img loading="lazy" decoding="async" src="media/session-dev.svg" alt="" class="bar sweep"></div>
+            <div><strong>40 min</strong> typical session</div>
+          </div>
+        </div>
+        <div class="pains">
+          <h4 data-in>Pain points</h4>
+          <ul>
+            <li data-in style="--i:0"><img loading="lazy" decoding="async" src="media/grid.svg" alt="">Cluttered interfaces</li>
+            <li data-in style="--i:1"><img loading="lazy" decoding="async" src="media/offline.svg" alt="">No offline mode</li>
+            <li data-in style="--i:2"><img loading="lazy" decoding="async" src="media/keyboard.svg" alt="">No keyboard shortcuts</li>
+            <li data-in style="--i:3"><img loading="lazy" decoding="async" src="media/activity.svg" alt="">Limited activity tracking</li>
+            <li data-in style="--i:4"><img loading="lazy" decoding="async" src="media/cloud.svg" alt="">Cloud storage concerns</li>
+          </ul>
+        </div>
+      </article>
+    </section>
+    <section id="insights">
+      <header class="intro">
+        <h2 data-in>Participant <em>insights</em></h2>
+        <p data-in>Artyom, Marina and Ilya shared their tracking habits,<br> needs and pain points, which informed the design priorities.</p>
+      </header>
+      <div class="interviews">
+        <img loading="lazy" decoding="async" src="media/divider-a.svg" alt="" class="pos ornament sweep" style="--x:1370;--y:0;--w:3;--h:888">
+        <img loading="lazy" decoding="async" src="media/divider-b.svg" alt="" class="pos ornament sweep" style="--x:1010;--y:68;--w:3;--h:870">
+        <img loading="lazy" decoding="async" src="media/divider-c.svg" alt="" class="pos ornament across" style="--x:367;--y:342;--w:3;--h:1723">
+        <img loading="lazy" decoding="async" src="media/divider-d.svg" alt="" class="pos ornament across" style="--x:90;--y:604;--w:3;--h:1601">
+        <article class="participant">
+          <header data-in="scale"><img loading="lazy" decoding="async" src="media/artyom.png" alt=""><h3>Artyom, 24</h3><span>Programmer</span></header>
+          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-one.svg" alt=""><h4>Behavior</h4>I use the app every workday to track how much time I spend on tasks and projects. I also check my daily efficiency.</blockquote>
+          <div data-in style="--i:1"><h4>Needs</h4>Automatic activity tracking<br>Manual time editing</div>
+          <div data-in style="--i:2"><h4>Pain point</h4>Forgets to start the timer<br>Short tasks go untracked</div>
+        </article>
+        <article class="participant">
+          <header data-in="scale"><img loading="lazy" decoding="async" src="media/marina.png" alt=""><h3>Marina, 33</h3><span>Social media specialist</span></header>
+          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-two.svg" alt=""><h4>Behavior</h4>I use it four or five times a week to compare planned and actual time. I also prepare reports for my team and clients.</blockquote>
+          <div data-in style="--i:1"><h4>Needs</h4>Planned vs. actual time<br>Task filters and report exports</div>
+          <div data-in style="--i:2"><h4>Pain point</h4>Hard to compare planned and actual time<br>Client reports take too much effort</div>
+        </article>
+        <article class="participant">
+          <header data-in="scale"><img loading="lazy" decoding="async" src="media/ilya.png" alt=""><h3>Ilya, 20</h3><span>Freelance designer</span></header>
+          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-three.svg" alt=""><h4>Behavior</h4>I use it several times a day to track time on my freelance projects, create invoices, and keep an eye on my workload.</blockquote>
+          <div data-in style="--i:1"><h4>Needs</h4>Project-specific hourly rates<br>Reusable timer templates</div>
+          <div data-in style="--i:2"><h4>Pain point</h4>No project-specific rates<br>Forgets to track short tasks</div>
+        </article>
+      </div>
+    </section>
+    <section id="benchmark">
+      <header class="intro">
+        <h2 data-in>Benchmark</h2>
+        <p data-in>Sign-in, time editing and reporting capabilities.<br> “Free” excludes trials; other features may require a paid plan.</p>
+      </header>
+      <div class="laptop" data-in="lift">
+        <img loading="lazy" decoding="async" src="media/laptop.svg" alt="" class="pos ornament" style="--x:122;--y:0;--w:1590;--h:1031">
+        <img loading="lazy" decoding="async" src="media/laptop-base.svg" alt="" class="pos ornament" style="--x:43;--y:1018;--w:1747;--h:75">
+        <div class="display">
+          <div class="grid-lines ornament" aria-hidden="true"><img loading="lazy" decoding="async" src="media/grid-a.svg" alt="" class="pos " style="--x:250;--y:0;--w:2;--h:664"><img loading="lazy" decoding="async" src="media/grid-b.svg" alt="" class="pos " style="--x:482;--y:0;--w:2;--h:664"><img loading="lazy" decoding="async" src="media/grid-a.svg" alt="" class="pos " style="--x:714;--y:0;--w:2;--h:664"><img loading="lazy" decoding="async" src="media/grid-a.svg" alt="" class="pos " style="--x:945;--y:0;--w:2;--h:664"><img loading="lazy" decoding="async" src="media/grid-b.svg" alt="" class="pos " style="--x:1177;--y:0;--w:2;--h:664"><img loading="lazy" decoding="async" src="media/grid-c.svg" alt="" class="pos " style="--x:0;--y:112;--w:1409;--h:2"><img loading="lazy" decoding="async" src="media/grid-c.svg" alt="" class="pos " style="--x:0;--y:296;--w:1409;--h:2"><img loading="lazy" decoding="async" src="media/grid-d.svg" alt="" class="pos " style="--x:0;--y:480;--w:1409;--h:2"></div>
+          <table>
+            <thead><tr><th><span class="sr">App</span></th><th>Google<br>sign-in</th><th>Manual time<br>editing</th><th>Free desktop<br>activity capture</th><th>Free CSV<br>report export</th><th>Standalone<br>PDF invoice</th></tr></thead>
+            <tbody>
+              <tr><th scope="row"><img loading="lazy" decoding="async" src="media/toggl.svg" alt="">Toggl Track</th><td><img loading="lazy" decoding="async" src="media/check-a.svg" alt="Yes" data-in style="--i:0"></td><td><img loading="lazy" decoding="async" src="media/check-b.svg" alt="Yes" data-in style="--i:1"></td><td><img loading="lazy" decoding="async" src="media/check-a.svg" alt="Yes" data-in style="--i:2"></td><td><img loading="lazy" decoding="async" src="media/cross.svg" alt="No" data-in style="--i:3"></td><td><img loading="lazy" decoding="async" src="media/check-b.svg" alt="Yes" data-in style="--i:4"></td></tr>
+              <tr><th scope="row"><img loading="lazy" decoding="async" src="media/clockify.svg" alt="">Clockify</th><td><img loading="lazy" decoding="async" src="media/check-c.svg" alt="Yes" data-in style="--i:0"></td><td><img loading="lazy" decoding="async" src="media/check-d.svg" alt="Yes" data-in style="--i:1"></td><td><img loading="lazy" decoding="async" src="media/check-a.svg" alt="Yes" data-in style="--i:2"></td><td><img loading="lazy" decoding="async" src="media/cross.svg" alt="No" data-in style="--i:3"></td><td><img loading="lazy" decoding="async" src="media/check-b.svg" alt="Yes" data-in style="--i:4"></td></tr>
+              <tr><th scope="row"><img loading="lazy" decoding="async" src="media/timely.svg" alt="">Timely</th><td><img loading="lazy" decoding="async" src="media/check-a.svg" alt="Yes" data-in style="--i:0"></td><td><img loading="lazy" decoding="async" src="media/check-e.svg" alt="Yes" data-in style="--i:1"></td><td><img loading="lazy" decoding="async" src="media/cross.svg" alt="No" data-in style="--i:2"></td><td><img loading="lazy" decoding="async" src="media/cross.svg" alt="No" data-in style="--i:3"></td><td><img loading="lazy" decoding="async" src="media/cross.svg" alt="No" data-in style="--i:4"></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <img loading="lazy" decoding="async" src="media/notch.svg" alt="" class="pos ornament" style="--x:815;--y:22;--w:202;--h:30"><img loading="lazy" decoding="async" src="media/lens.svg" alt="" class="pos ornament" style="--x:911;--y:27;--w:12;--h:12">
+      </div>
+    </section>
+    <section id="problem" aria-label="Problem and solution">
+      <img loading="lazy" decoding="async" src="media/orbit-one.png" alt="" class="pos ornament orbit bloom" style="--x:626;--y:19;--w:1361;--h:1361">
+      <img loading="lazy" decoding="async" src="media/orbit-two.png" alt="" class="pos ornament orbit bloom" style="--x:-110;--y:139;--w:1361;--h:1361">
+      <article class="dial problem">
+        <img loading="lazy" decoding="async" src="media/problem-dial.svg" alt="" class="pos ornament face bloom" style="--x:-12;--y:-12;--w:870;--h:872">
+        <img loading="lazy" decoding="async" src="media/problem-glass.svg" alt="" class="pos ornament face bloom" style="--x:-12;--y:-12;--w:870;--h:872">
+        <img loading="lazy" decoding="async" src="media/problem-hands.svg" alt="" class="pos ornament hands" style="--x:489;--y:149;--w:187;--h:141">
+        <img loading="lazy" decoding="async" src="media/warning.svg" alt="" class="pos ornament symbol bloom" style="--x:410;--y:213;--w:762;--h:712">
+        <img loading="lazy" decoding="async" src="media/mark-top.svg" alt="" class="pos ornament tick vert" style="--x:367;--y:52;--w:31;--h:3"><img loading="lazy" decoding="async" src="media/mark-side.svg" alt="" class="pos ornament tick " style="--x:786;--y:370;--w:30;--h:3"><img loading="lazy" decoding="async" src="media/mark-side.svg" alt="" class="pos ornament tick " style="--x:33;--y:485;--w:30;--h:3"><img loading="lazy" decoding="async" src="media/mark-base.svg" alt="" class="pos ornament tick vert" style="--x:475;--y:775;--w:35;--h:3">
+        <div class="answer">
+          <h2 data-in>Problem</h2>
+          <p data-lines>People forget timers, leaving short tasks untracked. Reconstructing these intervals takes extra effort, leaves gaps in project totals and makes reports less reliable.</p>
+        </div>
+      </article>
+      <article class="dial solution">
+        <img loading="lazy" decoding="async" src="media/solution-dial.svg" alt="" class="pos ornament face bloom" style="--x:-14;--y:-14;--w:874;--h:884">
+        <img loading="lazy" decoding="async" src="media/solution-glass.svg" alt="" class="pos ornament face bloom" style="--x:0;--y:0;--w:846;--h:856">
+        <img loading="lazy" decoding="async" src="media/solution-hands.svg" alt="" class="pos ornament hands" style="--x:271;--y:216;--w:289;--h:165">
+        <img loading="lazy" decoding="async" src="media/idea.svg" alt="" class="pos ornament symbol bloom" style="--x:-188;--y:132;--w:431;--h:389">
+        <img loading="lazy" decoding="async" src="media/tick-top.svg" alt="" class="pos ornament tick vert" style="--x:331;--y:75;--w:30;--h:3"><img loading="lazy" decoding="async" src="media/tick-side.svg" alt="" class="pos ornament tick " style="--x:53;--y:462;--w:29;--h:3"><img loading="lazy" decoding="async" src="media/tick-side.svg" alt="" class="pos ornament tick " style="--x:763;--y:357;--w:29;--h:3"><img loading="lazy" decoding="async" src="media/tick-base.svg" alt="" class="pos ornament tick vert" style="--x:449;--y:782;--w:35;--h:3">
+        <div class="answer">
+          <h2 data-in>Solution</h2>
+          <p data-lines>Add or edit missed time, assign it to a project, and review the updated total. Planned improvements include input validation and an undo action.</p>
+        </div>
+      </article>
+    </section>
+  </div>
+  <div class="product">
+    <div class="lighting ornament" aria-hidden="true">
+      <i class="pos" style="--x:0;--y:0;--w:1920;--h:21241;opacity:1;background:linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, rgba(0, 0, 0, 0.008) 4.2895%, rgba(0, 0, 0, 0.028) 8.311%, rgba(0, 0, 0, 0.01) 12.869%, rgba(0, 0, 0, 0.026) 17.962%, rgba(0, 0, 0, 0.006) 23.592%, rgba(0, 0, 0, 0.012) 28.418%, rgba(0, 0, 0, 0.028) 33.512%, rgba(0, 0, 0, 0.01) 39.41%, rgba(0, 0, 0, 0.024) 44.236%, rgba(0, 0, 0, 0.003) 48.794%, rgba(0, 0, 0, 0.014) 54.155%, rgba(0, 0, 0, 0.028) 58.981%, rgba(0, 0, 0, 0.009) 64.075%, rgba(0, 0, 0, 0.025) 69.437%, rgba(0, 0, 0, 0.008) 75.603%, rgba(0, 0, 0, 0.025) 79.625%, rgba(0, 0, 0, 0.014) 84.719%, rgba(0, 0, 0, 0.023) 90.349%, rgba(0, 0, 0, 0.01) 94.906%, rgba(0, 0, 0, 0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:-681;--w:1920;--h:2836;opacity:0.61;background:radial-gradient(56.25% 17.67% at 109.35% 44.8%, rgba(172,106,245,0.3529) 0%, rgba(172,106,245,0.29997) 25%, rgba(172,106,245,0.16234) 55.00000000000001%, rgba(172,106,245,0.042349) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:1529;--w:1920;--h:2623;opacity:0.43;background:radial-gradient(114.13% 50% at 108.03% 50%, rgba(172,106,245,0.3137) 0%, rgba(172,106,245,0.26665) 25%, rgba(172,106,245,0.1443) 55.00000000000001%, rgba(172,106,245,0.037644) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:3415;--w:1920;--h:2069;opacity:0.51;background:radial-gradient(100.03% 39.59% at -13.39% 61.89%, rgba(172,106,245,0.2881) 0%, rgba(172,106,245,0.24488) 25%, rgba(172,106,245,0.13252) 55.00000000000001%, rgba(172,106,245,0.034572) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:4635;--w:1920;--h:21241;opacity:0.31;background:radial-gradient(122.4% 5.49% at 107.81% 5.49%, rgba(172,106,245,0.25242) 0%, rgba(172,106,245,0.21456) 25%, rgba(172,106,245,0.11611) 55.00000000000001%, rgba(172,106,245,0.030291) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:8024;--w:1920;--h:21241;opacity:0.19;background:radial-gradient(127.6% 5.69% at 104.69% 5.69%, rgba(172,106,245,0.30186) 0%, rgba(172,106,245,0.25658) 25%, rgba(172,106,245,0.13885) 55.00000000000001%, rgba(172,106,245,0.036223) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:12132;--w:1920;--h:21241;opacity:0.87;background:radial-gradient(125% 5.08% at 100% 5.08%, rgba(172,106,245,0.11705) 0%, rgba(172,106,245,0.099493) 25%, rgba(172,106,245,0.053843) 55.00000000000001%, rgba(172,106,245,0.014046) 80%, rgba(172,106,245,0) 100%)"></i>
+      <i class="pos" style="--x:0;--y:16986;--w:1920;--h:21241;opacity:0.32;background:radial-gradient(143.23% 9.74% at 109.9% 9.74%, rgba(172,106,245,0.27394) 0%, rgba(172,106,245,0.23285) 25%, rgba(172,106,245,0.12601) 55.00000000000001%, rgba(172,106,245,0.032873) 80%, rgba(172,106,245,0) 100%)"></i>
+    </div>
+    <section id="design">
+      <img loading="lazy" decoding="async" src="media/wave-light.svg" alt="" class="pos ornament wave" style="--x:-420;--y:0;--w:2539;--h:5274">
+      <h2 data-in><em>Design</em> system</h2>
+      <div class="identity">
+        <div class="brand" data-in="lift">
+          <img loading="lazy" decoding="async" src="media/silk-light.png" alt=""><img loading="lazy" decoding="async" src="media/logo.svg" alt="Time Tracker hourglass" data-in="scale">
+        </div>
+        <div class="statement" data-in>
+          <h3 data-in>About</h3>
+          <p data-lines>Violet highlights <strong>primary actions and active states.</strong><br>Neutral surfaces separate content in light and dark themes.</p>
+        </div>
+        <div class="construction" data-in>
+          <img loading="lazy" decoding="async" src="media/construction.svg" alt="" class="sweep"><img loading="lazy" decoding="async" src="media/logo-grid.svg" alt="The curves of the hourglass on a geometric construction grid" class="bloom">
+        </div>
+      </div>
+      <div class="showcase">
+        <div class="pos fabric" style="--x:110;--y:0;--w:863;--h:822">
+          <img loading="lazy" decoding="async" src="media/silk-dark.png" alt="">
+          <div class="dock" data-in="lift">
+            <span data-in style="--i:1"><img loading="lazy" decoding="async" src="media/app.svg" alt="Time Tracker"></span>
+            <span data-in style="--i:2"><img loading="lazy" decoding="async" src="media/music.svg" alt="Music"></span>
+            <span data-in style="--i:3"><img loading="lazy" decoding="async" src="media/store.svg" alt="App Store"></span>
+          </div>
+        </div>
+        <div class="pos idle-bg" style="--x:1004;--y:0;--w:863;--h:2992"></div>
+        <div class="pos active-bg" style="--x:102;--y:851;--w:871;--h:3380"></div>
+        <a class="pos mock idle" style="--x:1043;--y:129;--w:778;--h:1341" data-in="lift" href="#light-home"><img loading="lazy" decoding="async" src="media/idle.png" alt="No timer is running"></a>
+        <a class="pos mock active" style="--x:120;--y:914;--w:830;--h:1277" data-in="lift" href="#light-timer"><img loading="lazy" decoding="async" src="media/active.png" alt="Timer in progress"></a>
+        <a class="pos mock" style="--x:1370;--y:1551;--w:480;--h:1566" data-in="lift" href="#light-add"><img loading="lazy" decoding="async" src="media/project.png" alt="Add a project"></a>
+        <a class="pos mock" style="--x:758;--y:2142;--w:490;--h:1524" data-in="lift" href="#light-projects"><img loading="lazy" decoding="async" src="media/projects.png" alt="Project calendar"></a>
+        <a class="pos mock" style="--x:123;--y:2610;--w:465;--h:1397" data-in="lift" href="#light-earnings"><img loading="lazy" decoding="async" src="media/income.png" alt="Earnings and project statistics"></a>
+        <div class="feature summary">
+          <h3 data-in><em>Projects</em>, at a glance</h3>
+          <p data-in>Set up projects to suit your workflow. Review tracked time, earnings and project statistics.</p>
+        </div>
+      </div>
+      <div class="paired">
+        <a class="pos mock" style="--x:984;--y:69;--w:493;--h:1000" data-in="lift" href="#light-finish"><img loading="lazy" decoding="async" src="media/stop.png" alt="Finish early confirmation"></a>
+        <a class="pos mock" style="--x:1424;--y:0;--w:493;--h:1001" data-in="lift" href="#light-time"><img loading="lazy" decoding="async" src="media/set-time.png" alt="Set the start and end time"></a>
+        <div class="feature start">
+          <h3 data-in>Start and finish with <em>ease</em></h3>
+          <p data-in>Start a timer in a few taps. A confirmation before finishing early helps prevent accidental stops.</p>
+        </div>
+        <a class="pos mock" style="--x:140;--y:1135;--w:496;--h:1006" data-in="lift" href="#light-projects"><img loading="lazy" decoding="async" src="media/calendar.png" alt="Organize projects by date"></a>
+        <a class="pos mock" style="--x:552;--y:1180;--w:496;--h:1006" data-in="lift" href="#light-icon"><img loading="lazy" decoding="async" src="media/categories.png" alt="Customize the project icon"></a>
+        <div class="feature organize">
+          <h3 data-in><em>Organize</em> your projects</h3>
+          <p data-in>Set project dates, expected earnings and a category. Use icons and colors to find projects quickly in calendar and list views.</p>
+        </div>
+        <img loading="lazy" decoding="async" src="media/circle-right.svg" alt="" class="pos ornament" style="--x:1540;--y:494;--w:1383;--h:1667">
+        <img loading="lazy" decoding="async" src="media/circle-left.svg" alt="" class="pos ornament" style="--x:-1051;--y:1371;--w:1730;--h:1722">
+      </div>
+    </section>
+    <section id="flow">
+      <h2 class="display-title" data-in>USER FLOW</h2>
+      <div class="flow-chart">
+        <img loading="lazy" decoding="async" src="media/flow-light.svg" alt="" class="pos ornament" style="--x:-156;--y:-251;--w:2282;--h:1310">
+        <img loading="lazy" decoding="async" src="media/signup.svg" alt="" class="pos ornament branch" style="--x:1000;--y:69;--w:267;--h:114">
+        <img loading="lazy" decoding="async" src="media/login.svg" alt="" class="pos ornament branch" style="--x:734;--y:69;--w:267;--h:114">
+        <img loading="lazy" decoding="async" src="media/signup-arrow.svg" alt="" class="pos ornament branch" style="--x:1261;--y:171;--w:11;--h:12">
+        <img loading="lazy" decoding="async" src="media/login-arrow.svg" alt="" class="pos ornament branch" style="--x:728;--y:171;--w:11;--h:12">
+        <img loading="lazy" decoding="async" src="media/return-from-signup.svg" alt="" class="pos ornament branch" style="--x:1000;--y:247;--w:267;--h:61">
+        <img loading="lazy" decoding="async" src="media/return-from-login.svg" alt="" class="pos ornament branch" style="--x:734;--y:247;--w:267;--h:61">
+        <img loading="lazy" decoding="async" src="media/enter-arrow.svg" alt="" class="pos ornament branch" style="--x:995;--y:296;--w:11;--h:12">
+        <a class="pos start-node" style="--x:900;--y:1;--w:200;--h:68" data-in href="#light-home">Start</a>
+        <a class="pos" style="--x:614;--y:183;--w:240;--h:64" data-in href="#light-login">Log in</a>
+        <a class="pos" style="--x:1147;--y:183;--w:240;--h:64" data-in href="#light-signup">Sign up</a>
+        <img loading="lazy" decoding="async" src="media/navigation.png" alt="The app’s five main tabs" class="pos phone-bottom" style="--x:134;--y:218;--w:1729;--h:950">
+        <div class="branches">
+          <img loading="lazy" decoding="async" src="media/to-profile.svg" alt="" class="pos ornament branch" style="--x:792;--y:-2;--w:628;--h:409">
+          <img loading="lazy" decoding="async" src="media/to-chat.svg" alt="" class="pos ornament branch" style="--x:792;--y:-2;--w:315;--h:409">
+          <img loading="lazy" decoding="async" src="media/to-finances.svg" alt="" class="pos ornament branch" style="--x:792;--y:-2;--w:3;--h:409">
+          <img loading="lazy" decoding="async" src="media/to-home.svg" alt="" class="pos ornament branch" style="--x:480;--y:-2;--w:315;--h:409">
+          <img loading="lazy" decoding="async" src="media/to-projects.svg" alt="" class="pos ornament branch" style="--x:168;--y:-2;--w:628;--h:409">
+          <img loading="lazy" decoding="async" src="media/route-down.svg" alt="" class="pos ornament branch" style="--x:1413;--y:394;--w:11;--h:12">
+          <img loading="lazy" decoding="async" src="media/route-down.svg" alt="" class="pos ornament branch" style="--x:1101;--y:394;--w:11;--h:12">
+          <img loading="lazy" decoding="async" src="media/route-down.svg" alt="" class="pos ornament branch" style="--x:789;--y:394;--w:11;--h:12">
+          <img loading="lazy" decoding="async" src="media/route-down.svg" alt="" class="pos ornament branch" style="--x:476;--y:394;--w:11;--h:12">
+          <img loading="lazy" decoding="async" src="media/route-down.svg" alt="" class="pos ornament branch" style="--x:164;--y:394;--w:11;--h:12">
+          <img loading="lazy" decoding="async" src="media/edit.svg" alt="" class="pos ornament branch" style="--x:399;--y:813;--w:78;--h:131">
+          <img loading="lazy" decoding="async" src="media/down.svg" alt="" class="pos ornament branch" style="--x:395;--y:930;--w:12;--h:13">
+          <img loading="lazy" decoding="async" src="media/add.svg" alt="" class="pos ornament branch" style="--x:474;--y:813;--w:78;--h:131">
+          <img loading="lazy" decoding="async" src="media/down.svg" alt="" class="pos ornament branch" style="--x:545;--y:930;--w:12;--h:13">
+          <img loading="lazy" decoding="async" src="media/customize.svg" alt="" class="pos ornament branch" style="--x:399;--y:1046;--w:2;--h:107">
+          <img loading="lazy" decoding="async" src="media/down.svg" alt="" class="pos ornament branch" style="--x:395;--y:1139;--w:12;--h:13">
+          <img loading="lazy" decoding="async" src="media/finish.svg" alt="" class="pos ornament branch" style="--x:399;--y:1046;--w:154;--h:107">
+          <img loading="lazy" decoding="async" src="media/down.svg" alt="" class="pos ornament branch" style="--x:545;--y:1139;--w:12;--h:13">
+          <img loading="lazy" decoding="async" src="media/start-timer.svg" alt="" class="pos ornament branch" style="--x:138;--y:813;--w:3;--h:131">
+          <img loading="lazy" decoding="async" src="media/down-home.svg" alt="" class="pos ornament branch" style="--x:134;--y:930;--w:12;--h:13">
+          <img loading="lazy" decoding="async" src="media/details.svg" alt="" class="pos ornament branch" style="--x:138;--y:1047;--w:3;--h:108">
+          <img loading="lazy" decoding="async" src="media/down-home.svg" alt="" class="pos ornament branch" style="--x:134;--y:1140;--w:12;--h:13">
+          <img loading="lazy" decoding="async" src="media/earnings.svg" alt="" class="pos ornament branch" style="--x:1111;--y:813;--w:2;--h:131">
+          <img loading="lazy" decoding="async" src="media/down.svg" alt="" class="pos ornament branch" style="--x:1106;--y:930;--w:12;--h:13">
+          <img loading="lazy" decoding="async" src="media/earnings.svg" alt="" class="pos ornament branch" style="--x:793;--y:812;--w:2;--h:131">
+          <img loading="lazy" decoding="async" src="media/down.svg" alt="" class="pos ornament branch" style="--x:788;--y:930;--w:12;--h:13">
+          <img loading="lazy" decoding="async" src="media/profile-edit.svg" alt="" class="pos ornament branch" style="--x:1259;--y:813;--w:161;--h:183">
+          <img loading="lazy" decoding="async" src="media/logout.svg" alt="" class="pos ornament branch" style="--x:1259;--y:813;--w:161;--h:323">
+          <img loading="lazy" decoding="async" src="media/export.svg" alt="" class="pos ornament branch" style="--x:1259;--y:813;--w:161;--h:463">
+          <img loading="lazy" decoding="async" src="media/right.svg" alt="" class="pos ornament branch" style="--x:1278;--y:989;--w:13;--h:12">
+          <img loading="lazy" decoding="async" src="media/right.svg" alt="" class="pos ornament branch" style="--x:1278;--y:1129;--w:13;--h:12">
+          <img loading="lazy" decoding="async" src="media/right.svg" alt="" class="pos ornament branch" style="--x:1278;--y:1269;--w:13;--h:12">
+          <a class="pos node path-0" style="--x:0;--y:407;--w:280;--h:408" data-in href="#light-home"><img loading="lazy" decoding="async" src="media/home-card.png" alt="Home"></a>
+          <a class="pos node path-1" style="--x:336;--y:406;--w:280;--h:408" data-in href="#light-projects"><img loading="lazy" decoding="async" src="media/projects-card.png" alt="Projects"></a>
+          <a class="pos node path-2" style="--x:654;--y:406;--w:280;--h:408" data-in href="#light-contacts"><img loading="lazy" decoding="async" src="media/chats-card.png" alt="Chats"></a>
+          <a class="pos node path-3" style="--x:972;--y:406;--w:280;--h:408" data-in href="#light-earnings"><img loading="lazy" decoding="async" src="media/finances-card.png" alt="Finances"></a>
+          <a class="pos node path-4" style="--x:1278;--y:406;--w:280;--h:408" data-in href="#light-profile"><img loading="lazy" decoding="async" src="media/profile-card.png" alt="Profile"></a>
+          <a class="pos primary path-0" style="--x:12;--y:943;--w:256;--h:105" data-in href="#light-timer">Start timer</a>
+          <a class="pos path-0" style="--x:12;--y:1153;--w:256;--h:105" data-in href="#light-add">Add details</a>
+          <a class="pos compact path-1" style="--x:336;--y:942;--w:128;--h:105" data-in href="#light-edit">Edit project</a>
+          <a class="pos compact path-1" style="--x:488;--y:942;--w:128;--h:105" data-in href="#light-add">Add project</a>
+          <a class="pos compact path-1" style="--x:336;--y:1152;--w:128;--h:105" data-in href="#light-icon">Customize icon</a>
+          <a class="pos compact path-1" style="--x:488;--y:1152;--w:128;--h:105" data-in href="#light-finish">Finish</a>
+          <a class="pos path-2" style="--x:665;--y:942;--w:256;--h:105" data-in href="#light-chat">Send messages</a>
+          <a class="pos path-3" style="--x:984;--y:942;--w:256;--h:105" data-in href="#light-earnings">View earnings</a>
+          <a class="pos path-4" style="--x:1291;--y:942;--w:256;--h:105" data-in href="#light-profile">Edit profile</a>
+          <a class="pos path-4" style="--x:1291;--y:1082;--w:256;--h:105" data-in href="#light-profile">Log out</a>
+          <a class="pos path-4" style="--x:1291;--y:1222;--w:256;--h:105" data-in href="#light-profile">Export data</a>
+        </div>
+      </div>
+    </section>
+    <section id="fonts">
+      <h2 class="display-title" data-in>FONTS</h2>
+      <div class="type-specimen">
+        <h3 data-in>Geologica</h3>
+        <div class="weights" role="group" aria-label="Preview font weight">
+          <button data-in type="button" aria-pressed="true" style="--i:0;--weight:300">Light</button>
+          <button data-in type="button" aria-pressed="false" style="--i:1;--weight:400">Regular</button>
+          <button data-in type="button" aria-pressed="false" style="--i:2;--weight:500">Medium</button>
+          <button data-in type="button" aria-pressed="false" style="--i:3;--weight:600">SemiBold</button>
+        </div>
+        <p class="sample" data-in="scale">AaBb</p>
+        <dl>
+          <div data-in style="--i:0"><dt>Headline</dt><dd>Geologica SemiBold</dd><dd>Font size: 32 pt</dd></div>
+          <div data-in style="--i:1"><dt>Title</dt><dd>Geologica Medium</dd><dd>Font size: 32 pt</dd></div>
+          <div data-in style="--i:2"><dt>Subtitle</dt><dd>Geologica Regular</dd><dd>Font size: 24 pt</dd></div>
+          <div data-in style="--i:3"><dt>Body</dt><dd>Geologica Light</dd><dd>Font size: 24 pt</dd></div>
+        </dl>
+      </div>
+      <ul class="palette" aria-label="Color palette">
+        <li data-in style="--i:0">#FFFFFF</li>
+        <li data-in style="--i:1">#544CE5</li>
+        <li data-in style="--i:2">#2A2A2A</li>
+        <li data-in style="--i:3">#D9D9D9</li>
+      </ul>
+    </section>
+    <section id="screens">
+      <h2 class="display-title" data-in>SCREENS</h2>
+      <section id="light" class="theme light" aria-label="Light theme">
+
+        <h3 data-in><span><img loading="lazy" decoding="async" src="media/sun.svg" alt=""></span>Light theme</h3>
+        <div class="gallery">
+          <a id="light-login" class="screen" href="screens/light-login.png" data-title="Log in" aria-label="View log in in light theme" style="--x:97;--y:392;--w:458;--h:910;--i:0"><span><img loading="lazy" decoding="async" src="screens/light-login.png" alt=""></span></a>
+          <a id="light-signup" class="screen" href="screens/light-signup.png" data-title="Sign up" aria-label="View sign up in light theme" style="--x:534;--y:490;--w:458;--h:910;--i:1"><span><img loading="lazy" decoding="async" src="screens/light-signup.png" alt=""></span></a>
+          <a id="light-name" class="screen" href="screens/light-name.png" data-title="Your name" aria-label="View your name in light theme" style="--x:977;--y:388;--w:448;--h:891;--i:2"><span><img loading="lazy" decoding="async" src="screens/light-name.png" alt=""></span></a>
+          <a id="light-role" class="screen" href="screens/light-role.png" data-title="Your role" aria-label="View your role in light theme" style="--x:1415;--y:498;--w:448;--h:891;--i:3"><span><img loading="lazy" decoding="async" src="screens/light-role.png" alt=""></span></a>
+          <a id="light-rate" class="screen" href="screens/light-rate.png" data-title="Hourly rate" aria-label="View hourly rate in light theme" style="--x:95;--y:1297;--w:448;--h:891;--i:0"><span><img loading="lazy" decoding="async" src="screens/frame-13551.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/light-rate.png" style="left:6.25%;top:2.132%;width:87.277%"></span></a>
+          <a id="light-home" class="screen" href="screens/light-home.png" data-title="Home" aria-label="View home in light theme" style="--x:537;--y:1392;--w:448;--h:891;--i:1"><span><img loading="lazy" decoding="async" src="screens/frame-14001.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/light-home.png" style="left:6.25%;top:2.357%;width:87.277%"></span></a>
+          <a id="light-timer" class="screen" href="screens/light-timer.png" data-title="Running timer" aria-label="View running timer in light theme" style="--x:976;--y:1273;--w:448;--h:891;--i:2"><span><img loading="lazy" decoding="async" src="screens/light-timer.png" alt=""></span></a>
+          <a id="light-finish" class="screen" href="screens/light-finish.png" data-title="Finish early" aria-label="View finish early in light theme" style="--x:1418;--y:1393;--w:448;--h:891;--i:3"><span><img loading="lazy" decoding="async" src="screens/light-finish.png" alt=""></span></a>
+          <a id="light-add" class="screen" href="screens/light-add.png" data-title="Add project" aria-label="View add project in light theme" style="--x:94;--y:2187;--w:448;--h:1060;--i:0"><span><img loading="lazy" decoding="async" src="screens/frame-14001.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/light-add.png" style="left:1.563%;top:0%;width:96.429%"></span></a>
+          <a id="light-time" class="screen" href="screens/light-time.png" data-title="Set time" aria-label="View set time in light theme" style="--x:537;--y:2282;--w:448;--h:891;--i:1"><span><img loading="lazy" decoding="async" src="screens/frame-15566.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/light-time.png" style="left:6.473%;top:2.469%;width:87.277%"></span></a>
+          <a id="light-date" class="screen" href="screens/light-date.png" data-title="Choose a date" aria-label="View choose a date in light theme" style="--x:974;--y:2179;--w:448;--h:891;--i:2"><span><img loading="lazy" decoding="async" src="screens/light-date.png" alt=""></span></a>
+          <a id="light-projects" class="screen" href="screens/light-projects.png" data-title="Projects" aria-label="View projects in light theme" style="--x:1411;--y:2286;--w:448;--h:1187;--i:3"><span><img loading="lazy" decoding="async" src="screens/frame-15566.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/light-projects.png" style="left:1.563%;top:1.095%;width:96.429%"></span></a>
+          <a id="light-edit" class="screen" href="screens/light-edit.png" data-title="Edit project" aria-label="View edit project in light theme" style="--x:95;--y:3261;--w:448;--h:1171;--i:0"><span><img loading="lazy" decoding="async" src="screens/frame-15189.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/light-edit.png" style="left:1.563%;top:-0.085%;width:96.429%"></span></a>
+          <a id="light-icon" class="screen" href="screens/light-icon.png" data-title="Customize icon" aria-label="View customize icon in light theme" style="--x:537;--y:3192;--w:448;--h:891;--i:1"><span><img loading="lazy" decoding="async" src="screens/light-icon.png" alt=""></span></a>
+          <a id="light-contact" class="screen" href="screens/light-contact.png" data-title="New contact" aria-label="View new contact in light theme" style="--x:976;--y:3059;--w:448;--h:891;--i:2"><span><img loading="lazy" decoding="async" src="screens/light-contact.png" alt=""></span></a>
+          <a id="light-contacts" class="screen" href="screens/light-contacts.png" data-title="Chats" aria-label="View chats in light theme" style="--x:1411;--y:3476;--w:448;--h:891;--i:3"><span><img loading="lazy" decoding="async" src="screens/light-contacts.png" alt=""></span></a>
+          <a id="light-chat" class="screen" href="screens/light-chat.png" data-title="Project conversation" aria-label="View project conversation in light theme" style="--x:95;--y:4424;--w:448;--h:891;--i:0"><span><img loading="lazy" decoding="async" src="screens/light-chat.png" alt=""></span></a>
+          <a id="light-message" class="screen" href="screens/light-message.png" data-title="Send a message" aria-label="View send a message in light theme" style="--x:537;--y:4080;--w:448;--h:891;--i:1"><span><img loading="lazy" decoding="async" src="screens/light-message.png" alt=""></span></a>
+          <a id="light-earnings" class="screen" href="screens/light-earnings.png" data-title="Your earnings" aria-label="View your earnings in light theme" style="--x:970;--y:3953;--w:448;--h:1077;--i:2"><span><img loading="lazy" decoding="async" src="screens/frame-14948.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/light-earnings.png" style="left:1.339%;top:0%;width:96.429%"></span></a>
+          <a id="light-profile" class="screen" href="screens/light-profile.png" data-title="Profile" aria-label="View profile in light theme" style="--x:1406;--y:4374;--w:448;--h:1240;--i:3"><span><img loading="lazy" decoding="async" src="screens/frame-15169.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/light-profile.png" style="left:1.563%;top:-0.161%;width:96.429%"></span></a>
+        </div>
+      </section>
+      <section id="dark" class="theme dark" aria-label="Dark theme">
+        <img loading="lazy" decoding="async" src="media/wave-dark.svg" alt="" class="pos ornament wave" style="--x:-384;--y:319;--w:2530;--h:6090">
+        <h3 data-in><img loading="lazy" decoding="async" src="media/moon.svg" alt="">Dark theme</h3>
+        <div class="gallery">
+          <a id="dark-login" class="screen" href="screens/dark-login.png" data-title="Log in" aria-label="View log in in dark theme" style="--x:95;--y:380;--w:448;--h:891;--i:0"><span><img loading="lazy" decoding="async" src="screens/dark-login.png" alt=""></span></a>
+          <a id="dark-signup" class="screen" href="screens/dark-signup.png" data-title="Sign up" aria-label="View sign up in dark theme" style="--x:539;--y:493;--w:448;--h:891;--i:1"><span><img loading="lazy" decoding="async" src="screens/frame-448.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/dark-signup.png" style="left:6.25%;top:2.245%;width:87.277%"></span></a>
+          <a id="dark-name" class="screen" href="screens/dark-name.png" data-title="Your name" aria-label="View your name in dark theme" style="--x:984;--y:388;--w:434;--h:881;--i:2"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/dark-name.png" style="left:5.069%;top:1.476%;width:90.092%"></span></a>
+          <a id="dark-role" class="screen" href="screens/dark-role.png" data-title="Your role" aria-label="View your role in dark theme" style="--x:1421;--y:496;--w:434;--h:881;--i:3"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/dark-role.png" style="left:5.069%;top:1.703%;width:90.092%"></span></a>
+          <a id="dark-rate" class="screen" href="screens/dark-rate.png" data-title="Hourly rate" aria-label="View hourly rate in dark theme" style="--x:102;--y:1277;--w:434;--h:881;--i:0"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" src="screens/dark-rate.png" alt="" style="left:4.378%;top:1.93%;width:90.09%"></span></a>
+          <a id="dark-home" class="screen" href="screens/dark-home.png" data-title="Home" aria-label="View home in dark theme" style="--x:547;--y:1389;--w:434;--h:881;--i:1"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" src="screens/dark-home.png" alt="" style="left:4.378%;top:1.93%;width:90.09%"></span></a>
+          <a id="dark-timer" class="screen" href="screens/dark-timer.png" data-title="Running timer" aria-label="View running timer in dark theme" style="--x:984;--y:1278;--w:434;--h:881;--i:2"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/dark-timer.png" style="left:4.608%;top:1.362%;width:90.092%"></span></a>
+          <a id="dark-finish" class="screen" href="screens/dark-finish.png" data-title="Finish early" aria-label="View finish early in dark theme" style="--x:1425;--y:1394;--w:434;--h:881;--i:3"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/dark-finish.png" style="left:4.839%;top:1.249%;width:90.092%"></span></a>
+          <a id="dark-add" class="screen" href="screens/dark-add.png" data-title="Add project" aria-label="View add project in dark theme" style="--x:101;--y:2167;--w:434;--h:994;--i:0"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" src="screens/dark-add.png" alt="" style="left:5.3%;top:1.408%;width:90.09%"></span></a>
+          <a id="dark-time" class="screen" href="screens/dark-time.png" data-title="Set time" aria-label="View set time in dark theme" style="--x:547;--y:2279;--w:434;--h:881;--i:1"><span><img loading="lazy" decoding="async" src="screens/dark-time.png" alt=""></span></a>
+          <a id="dark-date" class="screen" href="screens/dark-date.png" data-title="Choose a date" aria-label="View choose a date in dark theme" style="--x:988;--y:2177;--w:437;--h:883;--i:2"><span><img loading="lazy" decoding="async" src="screens/dark-date.png" alt=""></span></a>
+          <a id="dark-projects" class="screen" href="screens/dark-projects.png" data-title="Projects" aria-label="View projects in dark theme" style="--x:1430;--y:2287;--w:434;--h:1147;--i:3"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" src="screens/dark-projects.png" alt="" style="left:4.839%;top:1.221%;width:90.09%"></span></a>
+          <a id="dark-edit" class="screen" href="screens/dark-edit.png" data-title="Project details" aria-label="View project details in dark theme" style="--x:107;--y:3185;--w:434;--h:1142;--i:0"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" alt="" src="screens/dark-edit.png" style="left:4.608%;top:0.876%;width:90.092%"></span></a>
+          <a id="dark-icon" class="screen" href="screens/dark-icon.png" data-title="Customize icon" aria-label="View customize icon in dark theme" style="--x:549;--y:3176;--w:434;--h:881;--i:1"><span><img loading="lazy" decoding="async" src="screens/dark-icon.png" alt=""></span></a>
+          <a id="dark-contact" class="screen" href="screens/dark-contact.png" data-title="New contact" aria-label="View new contact in dark theme" style="--x:990;--y:3060;--w:437;--h:885;--i:2"><span><img loading="lazy" decoding="async" src="screens/dark-contact.png" alt=""></span></a>
+          <a id="dark-contacts" class="screen" href="screens/dark-contacts.png" data-title="Chats" aria-label="View chats in dark theme" style="--x:1426;--y:3446;--w:438;--h:884;--i:3"><span><img loading="lazy" decoding="async" src="screens/dark-contacts.png" alt=""></span></a>
+          <a id="dark-chat" class="screen" href="screens/dark-chat.png" data-title="Project conversation" aria-label="View project conversation in dark theme" style="--x:110;--y:4361;--w:434;--h:881;--i:0"><span><img loading="lazy" decoding="async" src="screens/dark-chat.png" alt=""></span></a>
+          <a id="dark-message" class="screen" href="screens/dark-message.png" data-title="Send a message" aria-label="View send a message in dark theme" style="--x:549;--y:4058;--w:437;--h:886;--i:1"><span><img loading="lazy" decoding="async" src="screens/dark-message.png" alt=""></span></a>
+          <a id="dark-earnings" class="screen" href="screens/dark-earnings.png" data-title="Your earnings" aria-label="View your earnings in dark theme" style="--x:990;--y:3955;--w:434;--h:1050;--i:2"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" src="screens/dark-earnings.png" alt="" style="left:4.839%;top:1.333%;width:90.09%"></span></a>
+          <a id="dark-profile" class="screen" href="screens/dark-profile.png" data-title="Profile" aria-label="View profile in dark theme" style="--x:1429;--y:4340;--w:434;--h:1215;--i:3"><span><img loading="lazy" decoding="async" src="screens/frame-434.png" alt=""><img loading="lazy" decoding="async" src="screens/dark-profile.png" alt="" style="left:5.069%;top:1.152%;width:90.09%"></span></a>
+        </div>
+      </section>
+    </section>
+  </div>
+</main>
+<dialog id="viewer" aria-labelledby="caption">
+  <div class="preview"></div>
+  <div class="controls">
+    <button type="button" class="prev" aria-label="Previous screen">←</button>
+    <div id="caption" aria-live="polite"></div>
+    <button type="button" class="next" aria-label="Next screen">→</button>
+  </div>
+  <button type="button" class="switch"></button>
+  <button type="button" class="close" aria-label="Close preview" autofocus>×</button>
+</dialog>
+</body>
+</html>

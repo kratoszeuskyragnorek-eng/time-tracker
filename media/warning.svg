@@ -1,0 +1,68 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="761.796" height="711.536" viewBox="0 0 761.796 711.536" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Warning">
+<g id="Warning / Diffuse light" filter="url(#filter0_f_0_84)">
+<ellipse cx="380.898" cy="355.768" rx="233.498" ry="208.368" fill="url(#paint0_radial_0_84)"/>
+</g>
+<g id="Rotated tile" filter="url(#filter1_ddn_0_84)">
+<rect x="252.658" y="271.728" width="209.415" height="209.415" rx="64.3533" transform="rotate(-15 252.658 271.728)" fill="#ED4747"/>
+<rect x="252.658" y="271.728" width="209.415" height="209.415" rx="64.3533" transform="rotate(-15 252.658 271.728)" fill="url(#paint1_linear_0_84)"/>
+</g>
+<g id="Icon / Warning" clip-path="url(#clip0_0_84)">
+<path id="Vector" d="M359.017 310.216C365.478 296.773 384.393 295.426 392.694 307.817L426.114 357.136C434.416 369.528 426.092 386.117 411.099 387.185L352.049 391.392C337.055 392.46 326.464 377.218 332.925 363.775L359.017 310.216Z" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_2" d="M377.139 327.01L378.782 350.077" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
+<path id="Vector_3" d="M380.056 369.387C382.506 369.212 384.351 367.085 384.176 364.635C384.002 362.185 381.874 360.34 379.424 360.515C376.974 360.689 375.13 362.817 375.304 365.267C375.479 367.717 377.606 369.561 380.056 369.387Z" fill="white"/>
+</g>
+</g>
+<defs>
+<filter id="filter0_f_0_84" x="0" y="0" width="761.796" height="711.536" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="73.7" result="effect1_foregroundBlur_0_84"/>
+</filter>
+<filter id="filter1_ddn_0_84" x="177.74" y="158.532" width="399.586" height="399.586" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="2" operator="dilate" in="SourceAlpha" result="effect1_dropShadow_0_84"/>
+<feOffset dx="-1.2941" dy="4.82963"/>
+<feGaussianBlur stdDeviation="20"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 1 0 0 0 0 0.321569 0 0 0 0 0.388235 0 0 0 0.239216 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_84"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feMorphology radius="4" operator="dilate" in="SourceAlpha" result="effect2_dropShadow_0_84"/>
+<feOffset dx="-3.36465" dy="12.557"/>
+<feGaussianBlur stdDeviation="41"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0.913725 0 0 0 0 0.227451 0 0 0 0 0.301961 0 0 0 0.180392 0"/>
+<feBlend mode="normal" in2="effect1_dropShadow_0_84" result="effect2_dropShadow_0_84"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feTurbulence type="fractalNoise" baseFrequency="0.5244484543800354 0.5244484543800354" stitchTiles="stitch" numOctaves="3" result="noise" seed="0" />
+<feColorMatrix in="noise" type="luminanceToAlpha" result="alphaNoise" />
+<feComponentTransfer in="alphaNoise" result="coloredNoise1">
+<feFuncA type="discrete" tableValues="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 "/>
+</feComponentTransfer>
+<feComposite operator="in" in2="shape" in="coloredNoise1" result="noise1Clipped" />
+<feFlood flood-color="rgba(255, 242, 255, 0.022)" result="color1Flood" />
+<feComposite operator="in" in2="noise1Clipped" in="color1Flood" result="color1" />
+<feMerge result="effect3_noise_0_84">
+<feMergeNode in="shape" />
+<feMergeNode in="color1" />
+</feMerge>
+<feBlend mode="normal" in="effect3_noise_0_84" in2="effect2_dropShadow_0_84" result="effect3_noise_0_84"/>
+</filter>
+<radialGradient id="paint0_radial_0_84" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(380.898 355.768) scale(233.498 208.368)">
+<stop stop-color="#FF4456" stop-opacity="0.407647"/>
+<stop offset="0.46" stop-color="#ED3B50" stop-opacity="0.22949"/>
+<stop offset="0.78" stop-color="#CF2D48" stop-opacity="0.0603922"/>
+<stop offset="1" stop-color="#CF2D48" stop-opacity="0"/>
+</radialGradient>
+<linearGradient id="paint1_linear_0_84" x1="357.365" y1="271.728" x2="357.365" y2="481.143" gradientUnits="userSpaceOnUse">
+<stop stop-color="#440B20" stop-opacity="0.23251"/>
+<stop offset="0.56" stop-color="#460B20" stop-opacity="0"/>
+<stop offset="1" stop-color="#FFD8D1" stop-opacity="0.123804"/>
+</linearGradient>
+<clipPath id="clip0_0_84">
+<rect width="111" height="111" fill="white" transform="translate(318.984 291.741) rotate(-4.07468)"/>
+</clipPath>
+</defs>
+</svg>

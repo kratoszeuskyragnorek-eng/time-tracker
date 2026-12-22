@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="632.375" height="139" viewBox="0 0 632.375 139" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path id="Message background / Single shape" d="M596.444 0C616.288 9.36493e-06 632.375 16.2699 632.375 36.3399V102.66C632.375 122.73 616.288 139 596.444 139H50.3025C30.4587 139 14.3722 122.73 14.3721 102.66V37.267L14.3616 35.8324C14.1407 21.1447 10.4422 10.6935 0 3.65262C8.87156 0.960816 17.7424 4.47303 25.7486 9.81159C32.1727 3.72687 40.8068 0 50.3025 0H596.444Z" fill="url(#paint0_linear_0_8)" fill-opacity="0.4"/>
+<defs>
+<linearGradient id="paint0_linear_0_8" x1="448.055" y1="138.416" x2="518.555" y2="-371.584" gradientUnits="userSpaceOnUse">
+<stop stop-color="#1C2026"/>
+<stop offset="1" stop-color="#2A183E"/>
+</linearGradient>
+</defs>
+</svg>

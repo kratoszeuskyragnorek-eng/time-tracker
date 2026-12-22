@@ -1,0 +1,16 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="1590.25" height="1031.46" viewBox="0 0 1590.25 1031.46" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Screen body">
+<path id="Body" d="M795.519 3.01172H1542.56C1567.14 3.01172 1587.07 21.8883 1587.07 45.1737V1028.45H795.519H794.725H3.17773V45.1737C3.17773 21.8883 23.1032 3.01172 47.6824 3.01172H794.725H795.519Z" fill="black"/>
+<path id="Inner border" d="M1542.56 6.02329H47.6824C24.8588 6.02329 6.35664 23.5515 6.35664 45.1737V1025.44H1583.89V45.1737C1583.89 23.5515 1565.39 6.02329 1542.56 6.02329ZM1542.56 3.01172H47.6824C23.1032 3.01172 3.17773 21.8883 3.17773 45.1737V1028.45H1587.07V45.1737C1587.07 21.8883 1567.14 3.01172 1542.56 3.01172Z" fill-rule="evenodd" clip-rule="evenodd" fill="#201F24"/>
+<path id="Outer border" d="M1590.25 1031.46H0V45.1736C0 20.2249 21.3487 0 47.6836 0H1542.56C1568.9 0 1590.25 20.2249 1590.25 45.1736V1031.46ZM1542.56 3.01157H47.6836C23.1043 3.01157 3.1789 21.8881 3.1789 45.1736V1028.45H1587.07V45.1736C1587.07 21.8881 1567.14 3.01157 1542.56 3.01157Z" fill-rule="evenodd" clip-rule="evenodd" fill="#242526"/>
+<path id="Rectangle" d="M7.70312 989.301H1582.3V1017.91C1582.3 1021.24 1579.45 1023.93 1575.94 1023.93H14.0609C10.5496 1023.93 7.70312 1021.24 7.70312 1017.91V989.301Z" fill="url(#paint0_linear_0_47)"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_47" x1="793.932" y1="989.301" x2="793.932" y2="1023.93" gradientUnits="userSpaceOnUse">
+<stop stop-color="#222222"/>
+<stop offset="0.0852114" stop-color="#242424"/>
+<stop offset="0.830431" stop-color="#242424"/>
+<stop offset="1" stop-color="#201F24"/>
+</linearGradient>
+</defs>
+</svg>
