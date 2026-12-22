@@ -3,17 +3,20 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09060d">
+  <meta name="theme-color" content="#000000">
   <title>Time Tracker — Mobile app design | Lex Guardian</title>
   <meta name="description" content="A time-tracking app for students and developers. Follow the design from user interviews to the timer, project workflows and 40 light and dark screens.">
-  <meta property="og:image" content="https://kratoszeuskyragnorek-eng.github.io/time-tracker/media/cover.png">
+  <meta property="og:image" content="https://kratoszeuskyragnorek-eng.github.io/time-tracker/media/time-tracker.jpg">
   <link rel="icon" href="media/app.svg">
-  <link rel="preload" href="type/manrope.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="case.css?v=2">
+  <link rel="preload" href="type/urbanist-variable.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="screens/dark-timer.png" as="image" media="(prefers-reduced-motion: no-preference)">
+  <link rel="stylesheet" href="case.css?v=3">
+  <link rel="stylesheet" href="cover.css">
+  <script defer src="cover.js"></script>
   <script defer src="case.js"></script>
 </head>
 <body>
-<a class="skip" href="#scope">Jump to project navigation</a>
+<a class="skip" href="#overview">Jump to overview</a>
 <main id="top">
   <div class="research">
     <div class="lighting ornament" aria-hidden="true">
@@ -29,8 +32,21 @@
       <i class="pos" style="--x:0;--y:9305;--w:1920;--h:2616;opacity:0.86;background:radial-gradient(143.23% 50% at 109.9% 50%, rgba(172,106,245,0.27394) 0%, rgba(172,106,245,0.23285) 25%, rgba(172,106,245,0.12601) 55.00000000000001%, rgba(172,106,245,0.032873) 80%, rgba(172,106,245,0) 100%)"></i>
     </div>
     <header class="cover">
-      <h1 class="sr">Time Tracker — Mobile app design</h1>
-      <img src="media/cover.png" width="1200" height="1012" fetchpriority="high" alt="Time Tracker’s violet hourglass on a phone lying on a cutting mat">
+      <nav aria-label="Case sections">
+        <a href="#overview">Overview</a>
+        <a href="#scope">Process</a>
+        <a href="#experience">Experience</a>
+        <a href="#design">System</a>
+      </nav>
+      <h1>
+        <span class="sr">Time Tracker — </span>
+        <span class="headline-row"><span>Making</span> <span>working</span></span>
+        <span class="headline-row"><em>time</em> <span>visible</span></span>
+      </h1>
+      <div class="device" role="img" aria-label="A graphite phone displaying the Time Tracker timer at 07:34">
+        <img src="media/phone.png" width="856" height="1488" fetchpriority="high" alt="">
+        <canvas aria-hidden="true"></canvas>
+      </div>
     </header>
     <section class="overview" id="overview">
       <img loading="lazy" decoding="async" src="media/open-quote.svg" alt="" class="quote" data-in="scale">
@@ -257,7 +273,7 @@
           <img loading="lazy" decoding="async" src="media/construction.svg" alt="" class="sweep"><img loading="lazy" decoding="async" src="media/logo-grid.svg" alt="The curves of the hourglass on a geometric construction grid" class="bloom">
         </div>
       </div>
-      <div class="showcase">
+      <div class="showcase" id="experience">
         <div class="pos fabric" style="--x:110;--y:0;--w:863;--h:822">
           <img loading="lazy" decoding="async" src="media/silk-dark.png" alt="">
           <div class="dock" data-in="lift">
