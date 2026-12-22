@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 200" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="line" x2="100%" y2="0%">
+      <stop stop-color="#637aff"/>
+      <stop offset=".23" stop-color="#a7bbff"/>
+      <stop offset=".46" stop-color="#6f68fc"/>
+      <stop offset=".68" stop-color="#8881ff"/>
+      <stop offset=".92" stop-color="#dac1ff"/>
+      <stop offset="1" stop-color="#827aff"/>
+    </linearGradient>
+    <linearGradient id="area" x2="0%" y2="100%">
+      <stop stop-color="#8f69ff" stop-opacity=".46"/>
+      <stop offset=".52" stop-color="#5a57ff" stop-opacity=".26"/>
+      <stop offset="1" stop-color="#464dff" stop-opacity="0"/>
+    </linearGradient>
+    <path id="curve" vector-effect="non-scaling-stroke" d="M-5 135 C34 130 58 90 100 90 S182 110 230 110 S309 60 360 60 S461 92 510 92 S595 66 640 66 S721 92 770 92 C838 92 853 30 920 30 S984 46 1005 46 V206 H-5 Z"/>
+  </defs>
+  <use xlink:href="#curve" fill="url(#area)"/>
+  <use xlink:href="#curve" fill="none" stroke="url(#line)" stroke-width="1.65"/>
+</svg>

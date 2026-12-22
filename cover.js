@@ -199,7 +199,8 @@
     const rotation = gl.getUniformLocation(program, 'rotation')
     return progress => {
       const turn = Math.pow(1-progress, 3)
-      const pose = orientation(29+34*turn, -14-17*turn, -2.55+14*turn)
+      // Keep the entire tilted rim inside the 107 mm camera width.
+      const pose = orientation(29+34*turn, -14-12*turn, -2.55+8*turn)
       gl.uniformMatrix3fv(rotation, false, pose)
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
       gl.drawArrays(gl.TRIANGLES, 0, vertices.length/7)
@@ -209,7 +210,8 @@
   const entrance = device.getAnimations()[0]
   if (!entrance || entrance.currentTime > entrance.effect.getTiming().delay) return
   const still = device.querySelector('img')
-  const transitions = [entrance, ...document.querySelector('.cover h1').getAnimations({ subtree:true })]
+  const transitions = [entrance, ...document.querySelector('.activity').getAnimations(),
+    ...document.querySelector('.cover h1').getAnimations({ subtree:true })]
   // Keep the first frame below the fold while the GPU and texture warm up.
   // The navigation remains usable even on a slow connection.
   transitions.forEach(animation => {

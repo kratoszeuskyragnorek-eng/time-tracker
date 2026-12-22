@@ -5,12 +5,10 @@
   font-display: swap;
 }
 
-/* Keep the research lighting aligned to the section below the new cover. */
 .research {
   --cover-height: min(100vh, 84cqw);
   --cover-height: min(100svh, 84cqw);
 }
-.research .lighting { top:calc(var(--cover-height) - 1507 * var(--u)) }
 .cover {
   position:relative;
   isolation:isolate;
@@ -18,10 +16,42 @@
   height:var(--cover-height);
   overflow:hidden;
   color:#fafafa;
-  background:radial-gradient(ellipse 29% 56% at 50% 54%, #0c0811 0%, #000 81%);
+  background:
+    radial-gradient(ellipse 46% 65% at -5% -10%, #687bff 0%, #353da9 27%, #26338a66 58%, transparent 95%),
+    radial-gradient(ellipse 38% 58% at 105% 15%, #4838a56b, transparent 90%),
+    radial-gradient(ellipse 38% 48% at 50% 48%, #44368278, transparent 96%);
   font-family:"Urbanist Cover", sans-serif;
-  --unit:min(1cqw, 1.8svh);
+  --unit:min(1cqw, 1.8svh, 24px);
 }
+/* The seven markers follow the curve in the weekly activity illustration. */
+.activity {
+  position:absolute;
+  inset:64% 0 0;
+  z-index:-1;
+  opacity:.86;
+}
+.activity img { width:100%; height:100% }
+.activity i {
+  position:absolute;
+  width:clamp(7px,.73cqw,14px);
+  aspect-ratio:1;
+  translate:-50% -50%;
+  border-radius:50%;
+  background:#736bff;
+  border:clamp(1px,.12cqw,2px) solid #e8e5ff;
+  box-shadow:0 0 0 .36cqw #a699ff21, 0 0 1.4cqw .15cqw #7f75ff;
+}
+.activity i::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:calc(100% + 5px);
+  width:1px;
+  height:13svh;
+  background:repeating-linear-gradient(#a8a2ff99 0 3px,transparent 3px 7px);
+  mask-image:linear-gradient(black,transparent);
+}
+.activity i:last-child { background:#ebe4ff; border-color:white; box-shadow:0 0 0 .48cqw #c8baff26, 0 0 1.5cqw .4cqw #ae8aff }
 .cover nav {
   position:absolute;
   z-index:2;
@@ -31,13 +61,15 @@
   display:flex;
   align-items:center;
   justify-content:space-between;
-  background:#101012;
-  border:1px solid #ffffff0b;
+  background:linear-gradient(110deg, #303687 0%, #171a43 20%, #11132c 52%, #201e58 82%, #5348c9) padding-box,
+             linear-gradient(105deg, #899cff9c, #8b97ff36 38% 65%, #b4a1ff9c) border-box;
+  border:1px solid transparent;
+  box-shadow:0 6px 36px #3234b12b, inset 0 0 8px #9086ff12;
   border-radius:999px;
   padding:0 .25em;
   font-size:clamp(12px, .92cqw, 17px);
   font-weight:500;
-  color:#d5d4d9;
+  color:#f1f0ff;
 }
 .cover nav a {
   display:grid;
@@ -46,7 +78,7 @@
   padding:0 2.05em;
   border-radius:inherit;
 }
-.cover nav a:is(:hover, :focus-visible) { color:white; background:#ffffff0e }
+.cover nav a:is(:hover, :focus-visible) { color:white; background:#928cff40 }
 .cover h1 {
   position:absolute;
   width:100%;
@@ -67,7 +99,13 @@
 .headline-row > * { scale:1.04 1; transform-origin:left }
 .headline-row > :first-child { text-align:right; transform-origin:right }
 .headline-row:last-child > span { padding-left:.29em }
-.headline-row em { color:#bfb0f8 }
+.headline-row em {
+  justify-self:end;
+  width:fit-content;
+  color:transparent;
+  background:linear-gradient(110deg, #829eff, #b29dff 55%, #e8bbff);
+  background-clip:text;
+}
 .device {
   position:absolute;
   height:calc(53.3 * var(--unit));
@@ -77,14 +115,15 @@
   translate:-50% -50%;
   pointer-events:none;
   user-select:none;
-  filter:drop-shadow(0 0 calc(2.1 * var(--unit)) #000) drop-shadow(0 0 calc(.65 * var(--unit)) #0009);
+  filter:drop-shadow(0 calc(.85 * var(--unit)) calc(1.7 * var(--unit)) #03061bdd) drop-shadow(0 0 calc(.6 * var(--unit)) #04042194);
 }
 .device img, .device canvas { position:absolute; inset:0; width:100%; height:100% }
 .device:not(.rendering) canvas, .device.rendering img { visibility:hidden }
 
 @media (max-aspect-ratio:11/10) {
   .research { --cover-height:100svh }
-  .cover { background:radial-gradient(ellipse 60% 48% at 50% 65%, #0e0a16, black 80%) }
+  .activity { inset:46% -5% 16% }
+  .activity img { mask-image:linear-gradient(black 66%,transparent) }
   .cover nav { top:4.5%; font-size:clamp(12px, 2.95cqw, 16px) }
   .cover nav a { min-height:42px; padding:0 min(3.9cqw, 2em) }
   .cover h1 {
@@ -102,6 +141,14 @@
   .cover nav a { min-height:30px; padding:0 1.4em }
 }
 @media (prefers-reduced-motion:no-preference) {
+  .activity {
+    mask:linear-gradient(90deg,black 45%, transparent 55%) 0 0 / 230% 100% no-repeat;
+    animation:plot 1.65s .22s cubic-bezier(.39,0,.2,1) backwards;
+  }
+  @keyframes plot {
+    from { mask-position:100% 0; opacity:0 }
+    to { mask-position:0 0; opacity:.86 }
+  }
   .cover nav { animation:nav-in .75s .2s cubic-bezier(.16,1,.3,1) both }
   .cover nav a { transition:background .22s, color .22s }
   .device { animation:phone-in 1.48s .12s cubic-bezier(.27,.77,.2,1) both }
