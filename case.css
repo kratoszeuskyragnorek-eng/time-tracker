@@ -364,7 +364,7 @@ dialog button:hover { color:white; background:#544ce5 }
   .answer h2 { font-size:clamp(23px,6.6cqw,38px) }
   .answer p { font-size:clamp(13px,3cqw,18px); margin-top:.5em; color:#cecad5 }
   .solution .answer { top:44%; left:21% }
-  .problem .symbol { translate:4% 14%; scale:.82 }
+  .problem .symbol { translate:1% 14%; scale:.82 }
   .solution .symbol { translate:3% -9%; scale:.88 }
   .orbit { width:84%; height:auto; left:10% }
   .orbit:nth-child(2) { top:42%; left:-10% }
@@ -464,7 +464,7 @@ tbody tr:nth-child(3) th img { background:linear-gradient(135deg,#3b1d76 14%,#2a
   table tr > :is(th,td) { width:auto; height:auto; display:grid; place-items:center; padding:12px 2px; border:0; border-top:1px dashed #ffffff22; align-content:center }
   thead th { grid-column:1; text-align:left; display:block; font-weight:500; align-self:stretch }
 
-  th:first-child { border-top:0 }
+  th:first-child { width:auto; border-top:0; overflow-wrap:normal }
   tbody tr:nth-child(1)>* { grid-column:2 }
   tbody tr:nth-child(2)>* { grid-column:3 }
   tbody tr:nth-child(3)>* { grid-column:4 }
@@ -501,7 +501,7 @@ tbody tr:nth-child(3) th img { background:linear-gradient(135deg,#3b1d76 14%,#2a
   .branches .compact:nth-of-type(odd) { grid-column:3 }
 }
 @media(max-width:360px) {
-  .problem .symbol { translate:10% 12%; scale:.67 }
+  .problem .symbol { translate:-1% 14%; scale:.67 }
   .solution .answer { width:73%; left:18%; top:40% }
   .solution .hands { translate:0 -35% }
   .solution { margin-top:1% }
