@@ -10,7 +10,7 @@
   <link rel="icon" href="media/app.svg">
   <link rel="preload" href="type/urbanist-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="screens/dark-timer.png" as="image">
-  <link rel="stylesheet" href="case.css?v=8">
+  <link rel="stylesheet" href="case.css?v=9">
   <link rel="stylesheet" href="cover.css?v=7">
   <script>
     // Hold the first frame even if the deferred script arrives late.
@@ -24,7 +24,7 @@
   </script>
   <script defer src="timer.js?v=2"></script>
   <script defer src="cover.js?v=7"></script>
-  <script defer src="case.js?v=2"></script>
+  <script defer src="case.js?v=3"></script>
 </head>
 <body>
 <a class="skip" href="#overview">Jump to overview</a>
@@ -61,13 +61,13 @@
     <section class="overview" id="overview">
       <img loading="lazy" decoding="async" src="media/open-quote.svg" alt="" class="quote" data-in="scale">
       <h2 data-in><span>Overview</span></h2>
-      <p data-lines>People want to understand where their work time goes, but tracking itself often creates additional work. The design challenge is to recover <span><img loading="lazy" decoding="async" src="media/clock.svg" alt=""></span> missed time and review <span><img loading="lazy" decoding="async" src="media/totals.svg" alt=""></span> project totals without repeatedly <span><img loading="lazy" decoding="async" src="media/flow.svg" alt=""></span> interrupting the work itself.</p>
+      <p data-copy>People want to understand where their work time goes, but tracking itself often creates additional work. The design challenge is to recover <span class="inline-icon"><img loading="lazy" decoding="async" src="media/clock.svg" alt=""></span> missed time and review <span class="inline-icon"><img loading="lazy" decoding="async" src="media/totals.svg" alt=""></span> project totals without repeatedly <span class="inline-icon"><img loading="lazy" decoding="async" src="media/flow.svg" alt=""></span> interrupting the work itself.</p>
       <img loading="lazy" decoding="async" src="media/close-quote.svg" alt="" class="quote" data-in="scale">
     </section>
     <section id="scope" class="scope">
       <header class="intro">
         <h2 data-in><span>Project</span> <em>scope</em></h2>
-        <p data-in>The project follows the Double Diamond, from user research<br> and benchmarking to defining the problem, designing the UI<br> and user flows, and delivering light and dark screens.</p>
+        <p data-copy>The project follows the Double Diamond, from user research<br> and benchmarking to defining the problem, designing the UI<br> and user flows, and delivering light and dark screens.</p>
       </header>
       <div class="timeline">
         <img loading="lazy" decoding="async" src="media/diamond.svg" alt="" class="pos ornament sweep" style="--x:51;--y:0;--w:1805;--h:1282">
@@ -87,26 +87,26 @@
       <div class="phases">
         <div data-in style="--i:0">
           <h3><span>01</span> Discover</h3>
-          <ul><li>User personas</li><li>Participant insights</li><li>Benchmark</li></ul>
+          <ul data-copy><li>User personas</li><li>Participant insights</li><li>Benchmark</li></ul>
         </div>
         <div data-in style="--i:1">
           <h3><span>02</span> Define</h3>
-          <ul><li>Problem statement</li><li>Design priorities</li><li>Solution direction</li></ul>
+          <ul data-copy><li>Problem statement</li><li>Design priorities</li><li>Solution direction</li></ul>
         </div>
         <div data-in style="--i:2">
           <h3><span>03</span> Develop</h3>
-          <ul><li>Design system</li><li>Feature design</li><li>User flow</li></ul>
+          <ul data-copy><li>Design system</li><li>Feature design</li><li>User flow</li></ul>
         </div>
         <div data-in style="--i:3">
           <h3><span>04</span> Deliver</h3>
-          <ul><li>Interaction states</li><li>Light &amp; dark themes</li><li>Final screens</li></ul>
+          <ul data-copy><li>Interaction states</li><li>Light &amp; dark themes</li><li>Final screens</li></ul>
         </div>
       </div>
     </section>
     <section id="personas">
       <header class="intro">
         <h2 data-in><span>User</span> <em>personas</em></h2>
-        <p data-in>Nastya and Nikita represent two key usage patterns.<br> Their personas bring the participants’ challenges with<br> missed time, short tasks and reporting into the design process.</p>
+        <p data-copy>Nastya and Nikita represent two key usage patterns.<br> Their personas bring the participants’ challenges with<br> missed time, short tasks and reporting into the design process.</p>
       </header>
       <article class="persona student">
         <div class="guides ornament" aria-hidden="true" data-in="scale">
@@ -123,7 +123,7 @@
         </div>
         <div class="about">
           <h4 data-in>About her</h4>
-          <p data-lines>A 20-year-old university student exploring front-end development. She enjoys mobile development, reads productivity blogs and listens to podcasts while studying. She uses a time tracker to stay focused, especially when preparing for exams.</p>
+          <p data-copy>A 20-year-old university student exploring front-end development. She enjoys mobile development, reads productivity blogs and listens to podcasts while studying. She uses a time tracker to stay focused, especially when preparing for exams.</p>
           <div class="metric" data-in>
             <div><img loading="lazy" decoding="async" src="media/frequency-label.svg" alt="Example frequency"><img loading="lazy" decoding="async" src="media/frequency.svg" alt="" class="bar sweep"></div>
             <div><img loading="lazy" decoding="async" src="media/frequency-number.svg" alt="3–5×"><img loading="lazy" decoding="async" src="media/frequency-unit.svg" alt="times a day"></div>
@@ -136,9 +136,9 @@
         <div class="pains">
           <h4 data-in>Pain points</h4>
           <ul>
-            <li data-in style="--i:0"><img loading="lazy" decoding="async" src="media/target.svg" alt="">Frequent distractions</li>
-            <li data-in style="--i:1"><img loading="lazy" decoding="async" src="media/pie.svg" alt="">Unclear time breakdown</li>
-            <li data-in style="--i:2"><img loading="lazy" decoding="async" src="media/repeat.svg" alt="">Inconsistent routine</li>
+            <li data-in style="--i:0"><img loading="lazy" decoding="async" src="media/target.svg" alt=""><span data-copy>Frequent distractions</span></li>
+            <li data-in style="--i:1"><img loading="lazy" decoding="async" src="media/pie.svg" alt=""><span data-copy>Unclear time breakdown</span></li>
+            <li data-in style="--i:2"><img loading="lazy" decoding="async" src="media/repeat.svg" alt=""><span data-copy>Inconsistent routine</span></li>
           </ul>
         </div>
       </article>
@@ -157,7 +157,7 @@
         </div>
         <div class="about">
           <h4 data-in>About him</h4>
-          <p data-lines>A 19-year-old university student learning back-end development. He switches between coding tasks and needs to recover untracked time. He values clear project context, manual time editing and control over stored activity data.</p>
+          <p data-copy>A 19-year-old university student learning back-end development. He switches between coding tasks and needs to recover untracked time. He values clear project context, manual time editing and control over stored activity data.</p>
           <div class="metric" data-in>
             <div>Example frequency<img loading="lazy" decoding="async" src="media/frequency-dev.svg" alt="" class="bar sweep"></div>
             <div><strong>4–6×</strong> times a day</div>
@@ -170,11 +170,11 @@
         <div class="pains">
           <h4 data-in>Pain points</h4>
           <ul>
-            <li data-in style="--i:0"><img loading="lazy" decoding="async" src="media/grid.svg" alt="">Cluttered interfaces</li>
-            <li data-in style="--i:1"><img loading="lazy" decoding="async" src="media/offline.svg" alt="">No offline mode</li>
-            <li data-in style="--i:2"><img loading="lazy" decoding="async" src="media/keyboard.svg" alt="">No keyboard shortcuts</li>
-            <li data-in style="--i:3"><img loading="lazy" decoding="async" src="media/activity.svg" alt="">Limited activity tracking</li>
-            <li data-in style="--i:4"><img loading="lazy" decoding="async" src="media/cloud.svg" alt="">Cloud storage concerns</li>
+            <li data-in style="--i:0"><img loading="lazy" decoding="async" src="media/grid.svg" alt=""><span data-copy>Cluttered interfaces</span></li>
+            <li data-in style="--i:1"><img loading="lazy" decoding="async" src="media/offline.svg" alt=""><span data-copy>No offline mode</span></li>
+            <li data-in style="--i:2"><img loading="lazy" decoding="async" src="media/keyboard.svg" alt=""><span data-copy>No keyboard shortcuts</span></li>
+            <li data-in style="--i:3"><img loading="lazy" decoding="async" src="media/activity.svg" alt=""><span data-copy>Limited activity tracking</span></li>
+            <li data-in style="--i:4"><img loading="lazy" decoding="async" src="media/cloud.svg" alt=""><span data-copy>Cloud storage concerns</span></li>
           </ul>
         </div>
       </article>
@@ -182,7 +182,7 @@
     <section id="insights">
       <header class="intro">
         <h2 data-in><span>Participant</span> <em>insights</em></h2>
-        <p data-in>Artyom, Marina and Ilya shared their tracking habits,<br> needs and pain points, which informed the design priorities.</p>
+        <p data-copy>Artyom, Marina and Ilya shared their tracking habits,<br> needs and pain points, which informed the design priorities.</p>
       </header>
       <div class="interviews">
         <img loading="lazy" decoding="async" src="media/divider-a.svg" alt="" class="pos ornament sweep" style="--x:1370;--y:0;--w:3;--h:888">
@@ -191,28 +191,28 @@
         <img loading="lazy" decoding="async" src="media/divider-d.svg" alt="" class="pos ornament across" style="--x:90;--y:604;--w:3;--h:1601">
         <article class="participant">
           <header data-in="scale"><img loading="lazy" decoding="async" src="media/artyom.png" alt=""><h3>Artyom, 24</h3><span>Programmer</span></header>
-          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-one.svg" alt=""><h4>Behavior</h4>I use the app every workday to track how much time I spend on tasks and projects. I also check my daily efficiency.</blockquote>
-          <div data-in style="--i:1"><h4>Needs</h4>Automatic activity tracking<br>Manual time editing</div>
-          <div data-in style="--i:2"><h4>Pain point</h4>Forgets to start the timer<br>Short tasks go untracked</div>
+          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-one.svg" alt=""><h4>Behavior</h4><p data-copy>I use the app every workday to track how much time I spend on tasks and projects. I also check my daily efficiency.</p></blockquote>
+          <div data-in style="--i:1"><h4>Needs</h4><p data-copy>Automatic activity tracking<br>Manual time editing</p></div>
+          <div data-in style="--i:2"><h4>Pain point</h4><p data-copy>Forgets to start the timer<br>Short tasks go untracked</p></div>
         </article>
         <article class="participant">
           <header data-in="scale"><img loading="lazy" decoding="async" src="media/marina.png" alt=""><h3>Marina, 33</h3><span>Social media specialist</span></header>
-          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-two.svg" alt=""><h4>Behavior</h4>I use it four or five times a week to compare planned and actual time. I also prepare reports for my team and clients.</blockquote>
-          <div data-in style="--i:1"><h4>Needs</h4>Planned vs. actual time<br>Task filters and report exports</div>
-          <div data-in style="--i:2"><h4>Pain point</h4>Hard to compare planned and actual time<br>Client reports take too much effort</div>
+          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-two.svg" alt=""><h4>Behavior</h4><p data-copy>I use it four or five times a week to compare planned and actual time. I also prepare reports for my team and clients.</p></blockquote>
+          <div data-in style="--i:1"><h4>Needs</h4><p data-copy>Planned vs. actual time<br>Task filters and report exports</p></div>
+          <div data-in style="--i:2"><h4>Pain point</h4><p data-copy>Hard to compare planned and actual time<br>Client reports take too much effort</p></div>
         </article>
         <article class="participant">
           <header data-in="scale"><img loading="lazy" decoding="async" src="media/ilya.png" alt=""><h3>Ilya, 20</h3><span>Freelance designer</span></header>
-          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-three.svg" alt=""><h4>Behavior</h4>I use it several times a day to track time on my freelance projects, create invoices, and keep an eye on my workload.</blockquote>
-          <div data-in style="--i:1"><h4>Needs</h4>Project-specific hourly rates<br>Reusable timer templates</div>
-          <div data-in style="--i:2"><h4>Pain point</h4>No project-specific rates<br>Forgets to track short tasks</div>
+          <blockquote data-in><img loading="lazy" decoding="async" src="media/bubble-three.svg" alt=""><h4>Behavior</h4><p data-copy>I use it several times a day to track time on my freelance projects, create invoices, and keep an eye on my workload.</p></blockquote>
+          <div data-in style="--i:1"><h4>Needs</h4><p data-copy>Project-specific hourly rates<br>Reusable timer templates</p></div>
+          <div data-in style="--i:2"><h4>Pain point</h4><p data-copy>No project-specific rates<br>Forgets to track short tasks</p></div>
         </article>
       </div>
     </section>
     <section id="benchmark">
       <header class="intro">
         <h2 data-in><span>Benchmark</span></h2>
-        <p data-in>Sign-in, time editing and reporting capabilities.<br> “Free” excludes trials; other features may require a paid plan.</p>
+        <p data-copy>Sign-in, time editing and reporting capabilities.<br> “Free” excludes trials; other features may require a paid plan.</p>
       </header>
       <div class="laptop" data-in="lift">
         <img loading="lazy" decoding="async" src="media/laptop.svg" alt="" class="pos ornament" style="--x:122;--y:0;--w:1590;--h:1031">
@@ -242,7 +242,7 @@
         <img loading="lazy" decoding="async" src="media/mark-top.svg" alt="" class="pos ornament tick vert" style="--x:367;--y:52;--w:31;--h:3"><img loading="lazy" decoding="async" src="media/mark-side.svg" alt="" class="pos ornament tick " style="--x:786;--y:370;--w:30;--h:3"><img loading="lazy" decoding="async" src="media/mark-side.svg" alt="" class="pos ornament tick " style="--x:33;--y:485;--w:30;--h:3"><img loading="lazy" decoding="async" src="media/mark-base.svg" alt="" class="pos ornament tick vert" style="--x:475;--y:775;--w:35;--h:3">
         <div class="answer">
           <h2 data-in><span>Problem</span></h2>
-          <p data-lines>People forget timers, leaving short tasks untracked. Reconstructing these intervals takes extra effort, leaves gaps in project totals and makes reports less reliable.</p>
+          <p data-copy>People forget timers, leaving short tasks untracked. Reconstructing these intervals takes extra effort, leaves gaps in project totals and makes reports less reliable.</p>
         </div>
       </article>
       <article class="dial solution">
@@ -253,7 +253,7 @@
         <img loading="lazy" decoding="async" src="media/tick-top.svg" alt="" class="pos ornament tick vert" style="--x:331;--y:75;--w:30;--h:3"><img loading="lazy" decoding="async" src="media/tick-side.svg" alt="" class="pos ornament tick " style="--x:53;--y:462;--w:29;--h:3"><img loading="lazy" decoding="async" src="media/tick-side.svg" alt="" class="pos ornament tick " style="--x:763;--y:357;--w:29;--h:3"><img loading="lazy" decoding="async" src="media/tick-base.svg" alt="" class="pos ornament tick vert" style="--x:449;--y:782;--w:35;--h:3">
         <div class="answer">
           <h2 data-in><span>Solution</span></h2>
-          <p data-lines>Add or edit missed time, assign it to a project, and review the updated total. Planned improvements include input validation and an undo action.</p>
+          <p data-copy>Add or edit missed time, assign it to a project, and review the updated total. Planned improvements include input validation and an undo action.</p>
         </div>
       </article>
     </section>
@@ -278,7 +278,7 @@
         </div>
         <div class="statement" data-in>
           <h3 data-in>About</h3>
-          <p data-lines>Violet highlights <strong>primary actions and active states.</strong><br>Neutral surfaces separate content in light and dark themes.</p>
+          <p data-copy>Violet highlights <strong>primary actions and active states.</strong><br>Neutral surfaces separate content in light and dark themes.</p>
         </div>
         <div class="construction" data-in>
           <img loading="lazy" decoding="async" src="media/construction.svg" alt="" class="sweep"><img loading="lazy" decoding="async" src="media/logo-grid.svg" alt="The curves of the hourglass on a geometric construction grid" class="bloom">
@@ -302,7 +302,7 @@
         <a class="pos mock" style="--x:123;--y:2610;--w:465;--h:1397" data-in="lift" href="#light-earnings"><img loading="lazy" decoding="async" src="media/income.png" alt="Earnings and project statistics"></a>
         <div class="feature summary">
           <h3 data-in><em>Projects</em>, at a glance</h3>
-          <p data-in>Set up projects to suit your workflow. Review tracked time, earnings and project statistics.</p>
+          <p data-copy>Set up projects to suit your workflow. Review tracked time, earnings and project statistics.</p>
         </div>
       </div>
       <div class="paired">
@@ -310,13 +310,13 @@
         <a class="pos mock" style="--x:1424;--y:0;--w:493;--h:1001" data-in="lift" href="#light-time"><img loading="lazy" decoding="async" src="media/set-time.png" alt="Set the start and end time"></a>
         <div class="feature start">
           <h3 data-in>Start and finish with <em>ease</em></h3>
-          <p data-in>Start a timer in a few taps. A confirmation before finishing early helps prevent accidental stops.</p>
+          <p data-copy>Start a timer in a few taps. A confirmation before finishing early helps prevent accidental stops.</p>
         </div>
         <a class="pos mock" style="--x:140;--y:1135;--w:496;--h:1006" data-in="lift" href="#light-projects"><img loading="lazy" decoding="async" src="media/calendar.png" alt="Organize projects by date"></a>
         <a class="pos mock" style="--x:552;--y:1180;--w:496;--h:1006" data-in="lift" href="#light-icon"><img loading="lazy" decoding="async" src="media/categories.png" alt="Customize the project icon"></a>
         <div class="feature organize">
           <h3 data-in><em>Organize</em> your projects</h3>
-          <p data-in>Set project dates, expected earnings and a category. Use icons and colors to find projects quickly in calendar and list views.</p>
+          <p data-copy>Set project dates, expected earnings and a category. Use icons and colors to find projects quickly in calendar and list views.</p>
         </div>
         <img loading="lazy" decoding="async" src="media/circle-right.svg" alt="" class="pos ornament" style="--x:1540;--y:494;--w:1383;--h:1667">
         <img loading="lazy" decoding="async" src="media/circle-left.svg" alt="" class="pos ornament" style="--x:-1051;--y:1371;--w:1730;--h:1722">

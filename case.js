@@ -94,7 +94,7 @@
 
   if (!motion.matches || !('IntersectionObserver' in window)) return
   const elements = document.querySelectorAll(
-    '[data-in], [data-lines], .bloom, .hands, .sweep, .branch, .phone-bottom, .screen, .active-bg, .idle-bg, .fabric > img'
+    '[data-in], [data-copy], .bloom, .hands, .sweep, .branch, .phone-bottom, .screen, .active-bg, .idle-bg, .fabric > img'
   )
   function revealTitle(title) {
     // Measure the typeset words first. The original text stays in the layout
@@ -136,12 +136,77 @@
       }
     })
   }
+  function revealCopy(block) {
+    // Read glyph positions before adding anything. A ligature can span
+    // several characters with the same rectangle, so paint it only once.
+    const origin = block.getBoundingClientRect()
+    const range = document.createRange()
+    const walker = document.createTreeWalker(block, NodeFilter.SHOW_TEXT)
+    const glyphs = []
+    while (walker.nextNode()) {
+      const node = walker.currentNode
+      const ink = getComputedStyle(node.parentElement).color
+      for (let i = 0; i < node.length; i++) {
+        if (/\s/.test(node.data[i])) continue
+        range.setStart(node, i)
+        range.setEnd(node, i + 1)
+        const box = range.getBoundingClientRect()
+        const prev = glyphs[glyphs.length - 1]
+        if (prev && prev.box.left === box.left && prev.box.top === box.top) {
+          prev.letter.dataset.char += node.data[i]
+          continue
+        }
+        const letter = document.createElement('i')
+        letter.className = 'copy-letter'
+        letter.setAttribute('aria-hidden', 'true')
+        letter.dataset.char = node.data[i]
+        letter.style.color = ink
+        letter.style.left = box.left - origin.left + 'px'
+        letter.style.top = box.top - origin.top + 'px'
+        glyphs.push({letter, box, parent:node.parentElement})
+      }
+    }
+    for (const icon of block.querySelectorAll('.inline-icon')) {
+      glyphs.push({letter:icon, box:icon.getBoundingClientRect()})
+    }
+    if (!glyphs.length) return
+
+    // The light travels across all lines together, trailing a little on lower lines.
+    const left = Math.min(...glyphs.map(g => g.box.left))
+    const right = Math.max(...glyphs.map(g => g.box.right))
+    const top = Math.min(...glyphs.map(g => g.box.top))
+    const last = Math.max(...glyphs.map(g => g.box.top))
+    const em = parseFloat(getComputedStyle(block).fontSize)
+    const sweep = Math.min(640, Math.max(300, (right - left) / em * 20))
+    const lag = Math.min(360, (last - top) / em * 46)
+    for (const {letter, box, parent} of glyphs) {
+      const x = (box.left - left) / Math.max(1, right - left)
+      const y = (box.top - top) / Math.max(1, last - top)
+      letter.style.setProperty('--at', Math.round(100 + sweep * x + lag * y) + 'ms')
+      if (parent) parent.append(letter)
+    }
+    block.classList.add('copy-reveal')
+    const effects = block.getAnimations({subtree:true})
+    // Discard the measured positions if a resize changes the line breaks.
+    const finishOnResize = () => {
+      if (block.getBoundingClientRect().width !== origin.width) effects.forEach(effect => effect.finish())
+    }
+    window.addEventListener('resize', finishOnResize)
+    Promise.allSettled(effects.map(effect => effect.finished)).then(() => {
+      window.removeEventListener('resize', finishOnResize)
+      block.classList.remove('copy-reveal')
+      for (const {letter, parent} of glyphs) {
+        if (parent) letter.remove()
+        else letter.style.removeProperty('--at')
+      }
+    })
+  }
   function reveal(element) {
     observer.unobserve(element)
     element.classList.remove('pending')
-    if (element.matches('h2[data-in]') && element.getAnimations && element.getBoundingClientRect().bottom > 0) {
-      revealTitle(element)
-    }
+    if (!element.matches('h2[data-in], [data-copy]') || !element.getAnimations || element.getBoundingClientRect().bottom <= 0) return
+    if (element.hasAttribute('data-copy')) revealCopy(element)
+    else revealTitle(element)
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
