@@ -6,14 +6,24 @@
   <meta name="theme-color" content="#090412">
   <title>Time Tracker — Mobile app design | Lex Guardian</title>
   <meta name="description" content="A time-tracking app for students and developers. Follow the design from user interviews to the timer, project workflows and 40 light and dark screens.">
-  <meta property="og:image" content="https://kratoszeuskyragnorek-eng.github.io/time-tracker/media/time-tracker.jpg?v=5">
+  <meta property="og:image" content="https://kratoszeuskyragnorek-eng.github.io/time-tracker/media/time-tracker.jpg?v=6">
   <link rel="icon" href="media/app.svg">
   <link rel="preload" href="type/urbanist-variable.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="preload" href="screens/dark-timer.png" as="image">
   <link rel="stylesheet" href="case.css?v=6">
-  <link rel="stylesheet" href="cover.css?v=6">
-  <script defer src="timer.js"></script>
-  <script defer src="cover.js?v=6"></script>
+  <link rel="stylesheet" href="cover.css?v=7">
+  <script>
+    // Hold the first frame even if the deferred script arrives late.
+    document.documentElement.classList.add('preparing-cover')
+    // Release the poster if the cover script fails to load.
+    window.addEventListener('load', () => {
+      if (!document.querySelector('.device[data-initializing]')) {
+        document.documentElement.classList.remove('preparing-cover')
+      }
+    }, { once:true })
+  </script>
+  <script defer src="timer.js?v=2"></script>
+  <script defer src="cover.js?v=7"></script>
   <script defer src="case.js"></script>
 </head>
 <body>
@@ -38,11 +48,12 @@
       <div class="device" role="group" aria-label="Time Tracker demo">
         <canvas class="model" aria-hidden="true"></canvas>
         <div class="handset">
-          <img src="media/phone.png?v=3" width="856" height="1488" fetchpriority="high" alt="">
+          <img src="media/phone.png?v=4" width="856" height="1488" fetchpriority="high" alt="">
           <div class="timer-display" hidden>
             <canvas width="512" height="1024" aria-hidden="true"></canvas>
             <span class="sr" role="timer" aria-label="Elapsed time">07:34</span>
-            <button type="button" aria-label="Stop timer" disabled></button>
+            <button type="button" class="timer-control" aria-label="Stop timer" disabled></button>
+            <button type="button" class="nudge" aria-label="Tilt phone" disabled></button>
           </div>
         </div>
       </div>

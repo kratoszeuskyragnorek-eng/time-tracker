@@ -5,7 +5,8 @@
 A static mobile app design case by Lex Guardian. GitHub Pages serves the root of `main`. Open `index.html` to preview it locally.
 
 - `case.css` animates the cover and Project scope waves. Both repeat the same two crests every 16 seconds, with a stationary glow behind the project stages.
-- `cover.css` coordinates the phone, headline and menu. `cover.js` renders a full turn around the phone’s vertical axis, followed by a gentle floating motion. WebGL rendering pauses when the cover or tab is hidden.
+- The phone rises with a half turn once the first frame is ready. Tapping the phone tilts it away at the point of contact, then it settles back into its float. Keyboard users can focus “Tilt phone” and press Enter or Space.
+- `cover.js` supersamples the WebGL model, filters reflections on the metal and pauses rendering when the cover or tab is hidden. File previews and browsers without WebGL use front and rear renders for the turn and tilt.
 - `timer.js` draws a live display over the English gallery artwork. The timer starts at 07:34, with one lap per minute. Stop and Resume control the time, both rings and the inner wave. The same display works over the poster in file previews and browsers without WebGL. Reduced motion updates the timer once per second with the phone and waves held still.
 - The four cover links jump to the overview, project scope, device showcase and design system.
 - The five project stages link to sections of the case. Device mockups and flow nodes open the corresponding screens.

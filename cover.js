@@ -1,6 +1,9 @@
 // Millimetre-scale handset. The poster shows the neutral pose of its idle motion.
 (() => {
   const device = document.querySelector('.device')
+  const cover = device.closest('.cover')
+  const handset = device.querySelector('.handset')
+  const nudge = device.querySelector('.nudge')
   const canvas = device.querySelector('.model')
   const motion = matchMedia('(prefers-reduced-motion: no-preference)')
 
@@ -33,7 +36,16 @@
 
     // Long studio strip lights and two flags reflected in the polished rim.
     float softbox(float offset, float size, float edge) {
+      #ifdef FILTER_REFLECTIONS
+      // Small, curved switches can compress an entire reflection into a pixel.
+      // Broaden it by its footprint and preserve the energy of narrow highlights.
+      float halfWidth = size + .5 * edge;
+      float feather = max(.5 * edge, min(.65, .85 * fwidth(offset)));
+      return smoothstep(-feather, feather, offset + halfWidth)
+           - smoothstep(-feather, feather, offset - halfWidth);
+      #else
       return 1.0 - smoothstep(size, size + edge, abs(offset));
+      #endif
     }
     void main() {
       vec3 N = normalize(n);
@@ -56,7 +68,8 @@
         color = vec3(.97,.96,.96) * mix(strip + highlight, light, .34 + edge*.25);
         color *= 1. - .65*band;
       } else if (finish < 1.5) {
-        color *= .94;
+        // Blend subpixel reflections into a continuous satin edge at grazing angles.
+        color = mix(vec3(.43,.42,.45), color * .94, smoothstep(.0,.44,abs(dot(N,eye))));
       } else if (finish < 2.5) {
         color = vec3(.019,.019,.022) + color * .048;
       } else if (finish < 3.5) {
@@ -176,17 +189,32 @@
     return u*u*(3 - 2*u)
   }
 
-  function pose(progress, seconds) {
-    // Let the rim clear the bottom of the viewport before accelerating.
-    const u = Math.max(0, (progress - .1) / .9)
-    const spin = -360 * (1-u)**3 * (1+3*u) + 6 * Math.sin(Math.PI * smooth((progress-.7)/.3))
+  // Each tap adds an impulse to a damped spring. Contacts at opposite ends
+  // exert opposite torques, while a central push only moves the phone back.
+  const taps = []
+  function deflection(now) {
+    let x = 0, y = 0, depth = 0
+    while (taps.length && now - taps[0].time > 1200) taps.shift()
+    for (const tap of taps) {
+      const age = Math.max(0, now - tap.time) / 1000
+      const pulse = 1.9 * Math.exp(-6 * age) * Math.sin(13 * age)
+      x += tap.x * pulse
+      y += tap.y * pulse
+      depth += pulse
+    }
+    return {yaw:11*Math.tanh(x), pitch:8*Math.tanh(y), z:-29*Math.tanh(depth)}
+  }
+
+  function pose(progress, seconds, push) {
+    // Show the cameras during the rise, then ease through a half turn.
+    const spin = -180 * (1-smooth((progress-.11)/.67)) + 4 * Math.sin(Math.PI * smooth((progress-.72)/.28))
     const lift = 1 - smooth((progress-.06)/.76)
     const drift = smooth((progress-.58)/.42)
     // Different periods keep the small rotations and vertical float out of sync.
     const wave = (period, phase = 0) => drift * Math.sin(seconds*2*Math.PI/period + phase)
     const basis = orientation(
-      29 + 5.2*wave(6.7) + 1.25*wave(3.9,.75),
-      -14 - 7*lift + 3.1*wave(5.3,.9) + .65*wave(3.1),
+      29 + 5.2*wave(6.7) + 1.25*wave(3.9,.75) + push.yaw,
+      -14 - 7*lift + 3.1*wave(5.3,.9) + .65*wave(3.1) + push.pitch,
       -2.55 + 8*lift + 1.7*wave(7.6,1.9) + .55*wave(4.7)
     )
     // Rotate around the tilted handset's own vertical axis, preserving its Y basis.
@@ -197,8 +225,8 @@
       basis[6+i] = s*x + c*z
     }
     return {
-      rotation:basis,
-      offset:[.92*wave(7.4), 3.35*wave(4.35) + .58*wave(2.85,1.1), 7*wave(6.2,.3)]
+      rotation:basis, spin,
+      offset:[.92*wave(7.4), 3.35*wave(4.35) + .58*wave(2.85,1.1), 7*wave(6.2,.3) + push.z]
     }
   }
 
@@ -217,7 +245,9 @@
 
   function renderer(gl, timer) {
     const program = gl.createProgram()
-    for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, fragmentSource]]) {
+    const filter = gl.getExtension('OES_standard_derivatives')
+      ? '#extension GL_OES_standard_derivatives : enable\n#define FILTER_REFLECTIONS\n' : ''
+    for (const [type, source] of [[gl.VERTEX_SHADER, vertexSource], [gl.FRAGMENT_SHADER, filter + fragmentSource]]) {
       const shader = gl.createShader(type)
       gl.shaderSource(shader, source)
       gl.compileShader(shader)
@@ -238,16 +268,19 @@
     }
     gl.bindTexture(gl.TEXTURE_2D, gl.createTexture())
     gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, timer.canvas.width, timer.canvas.height, 0, gl.RGBA, gl.UNSIGNED_BYTE, null)
-    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR)
+    gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE)
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE)
     gl.enable(gl.DEPTH_TEST)
+    gl.enable(gl.CULL_FACE)
     const rotation = gl.getUniformLocation(program, 'rotation')
     const offset = gl.getUniformLocation(program, 'offset')
     let version = -1
     return ({rotation:matrix, offset:shift}) => {
       if (version !== timer.version) {
         gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, timer.canvas)
+        // Filter the fine tick marks and lettering as the screen turns edge-on.
+        gl.generateMipmap(gl.TEXTURE_2D)
         version = timer.version
       }
       gl.uniformMatrix3fv(rotation, false, matrix)
@@ -257,39 +290,37 @@
     }
   }
 
-  const entrance = device.getAnimations?.()[0]
+  const entrance = device.getAnimations?.().find(a => a.animationName === 'phone-in')
   const timing = entrance?.effect.getTiming()
-  const transitions = entrance ? [entrance, ...document.querySelector('.cover-wave').getAnimations(),
-    ...document.querySelector('.cover h1').getAnimations({ subtree:true })] : []
-  // Warm up the display below the fold. A slow connection must not block the cover.
-  let started = !entrance || entrance.currentTime > timing.delay
-  if (!started) transitions.forEach(animation => {
-    animation.pause()
-    animation.currentTime = 0
-  })
-  function start() {
-    if (started) return
-    started = true
-    if (motion.matches) transitions.forEach(animation => {
-      if (animation.playState !== 'idle') animation.play()
-    })
-  }
-  const timeout = setTimeout(start, 1100)
   const neutral = {rotation:orientation(29,-14,-2.55), offset:[0,0,0]}
 
   function run(artwork) {
     const timer = new TimerDisplay(device.querySelector('.timer-display'), artwork, wake)
-    let gl, draw, zoom, frame, tick, lastTime, seconds = 0, visible = true
+    let gl, draw, zoom, frame, tick, lastTime, seconds = 0
+    let visible = cover.getBoundingClientRect().bottom > 0
+
     function resize() {
-      zoom = device.offsetWidth / 107
+      const {width, height} = device.getBoundingClientRect()
+      zoom = width / 107
       project(timer.element, neutral, zoom)
       if (!gl) return
-      const density = Math.min(8, Math.ceil(device.offsetHeight * devicePixelRatio * 1.3 / 186))
-      if (canvas.width === 107*density) return
-      canvas.width = 107 * density
-      canvas.height = 186 * density
-      gl.viewport(0,0,canvas.width,canvas.height)
+      // Render at two samples per physical pixel along each axis. Keep the
+      // render target bounded on very large displays and high-DPI phones.
+      const scale = Math.min(2 * devicePixelRatio, 2304 / height)
+      const w = 2*Math.round(width * scale/2), h = 2*Math.round(height * scale/2)
+      if (canvas.width === w && canvas.height === h) return
+      canvas.width = w
+      canvas.height = h
+      gl.viewport(0,0,w,h)
     }
+
+    nudge.addEventListener('click', event => {
+      // The browser maps the click back through the same perspective matrix
+      // as the display. Keyboard activation gives the right edge a small tap.
+      const x = event.detail ? 2 * event.offsetX / nudge.offsetWidth - 1 : .72
+      const y = event.detail ? 2 * event.offsetY / nudge.offsetHeight - 1 : 0
+      taps.push({x,y,time:performance.now()})
+    })
 
     function paint(now) {
       const elapsed = entrance && entrance.playState !== 'idle'
@@ -298,18 +329,27 @@
       const animate = motion.matches
       const disabled = animate && progress < .78
       if (timer.button.disabled !== disabled) timer.button.disabled = disabled
-      if (animate && (draw || timer.running || disabled)) frame = requestAnimationFrame(paint)
+      const nudgeDisabled = !animate || disabled
+      if (nudge.disabled !== nudgeDisabled) nudge.disabled = nudgeDisabled
+      if (animate) frame = requestAnimationFrame(paint)
       if (progress === 1 && now - lastTime < 15) return
       if (lastTime != null) seconds += Math.min(now - lastTime, 80) / 1000
       lastTime = now
       timer.draw(now, animate)
-      if (draw && animate) {
-        const transform = pose(progress, seconds)
-        draw(transform)
-        project(timer.element, transform, zoom)
-      }
-      // With reduced motion the digits still count, but there is no continuous loop.
-      if (!animate && timer.running) {
+      if (animate) {
+        const push = deflection(now)
+        const transform = pose(progress, seconds, push)
+        if (draw) {
+          draw(transform)
+          project(timer.element, transform, zoom)
+        } else {
+          // File previews and browsers without WebGL use two rendered views.
+          const yaw = transform.spin + push.yaw + 5*Math.sin(seconds*.94)
+          const pitch = push.pitch + 2*Math.sin(seconds*1.18)
+          handset.style.transform = 'perspective(1200px) translateY(' + (-transform.offset[1]*zoom) +
+            'px) rotateY(' + yaw + 'deg) rotateX(' + pitch + 'deg) scale(' + (1+push.z/1030) + ')'
+        }
+      } else if (timer.running) {
         tick = setTimeout(wake, Math.ceil(1000 * (1 - timer.elapsed(now)%1)))
       }
     }
@@ -318,27 +358,39 @@
       cancelAnimationFrame(frame)
       clearTimeout(tick)
       lastTime = null
-      if (visible && !document.hidden) paint(performance.now())
+      const onScreen = visible && !document.hidden
+      if (entrance && entrance.playState !== 'finished' && entrance.playState !== 'idle') {
+        if (!onScreen) entrance.pause()
+        else if (entrance.playState === 'paused') entrance.play()
+      }
+      if (onScreen) paint(performance.now())
     }
 
     function setMode() {
+      if (motion.matches && !gl && location.protocol !== 'file:') {
+        try {
+          gl = canvas.getContext('webgl', { alpha:true, antialias:true, powerPreference:'low-power' })
+          if (gl && !gl.isContextLost()) draw = renderer(gl, timer)
+        } catch {
+          draw = null
+        }
+      }
       resize()
       timer.lastDraw = null
+      taps.length = 0
+      handset.style.transform = ''
       device.classList.toggle('rendering', !!draw && motion.matches)
+      device.classList.toggle('fallback', !draw && motion.matches)
       wake()
     }
 
-    if (motion.matches && location.protocol !== 'file:') {
-      try {
-        gl = canvas.getContext('webgl', { alpha:true, antialias:true, powerPreference:'low-power' })
-        if (gl) draw = renderer(gl, timer)
-      } catch {
-        // The same live canvas remains available on the stationary model.
-        draw = null
-      }
-    }
-    canvas.addEventListener('webglcontextlost', () => {
-      draw = gl = null
+    canvas.addEventListener('webglcontextlost', event => {
+      event.preventDefault()
+      draw = null
+      setMode()
+    })
+    canvas.addEventListener('webglcontextrestored', () => {
+      gl = null
       setMode()
     })
     if ('IntersectionObserver' in window) {
@@ -346,7 +398,7 @@
         visible = entry.isIntersecting
         wake()
       })
-      observer.observe(device.closest('.cover'))
+      observer.observe(cover)
     }
     document.addEventListener('visibilitychange', wake)
     window.addEventListener('resize', resize)
@@ -356,6 +408,7 @@
   }
 
   async function begin() {
+    device.dataset.initializing = ''
     const artwork = new Image()
     artwork.src = 'screens/dark-timer.png'
     try {
@@ -363,13 +416,12 @@
         artwork.decode(),
         document.fonts.load('500 64px Geologica').catch(() => {})
       ])
-      if (started && entrance?.playState === 'running') await entrance.finished.catch(() => {})
       run(artwork)
     } catch (error) {
       console.warn('Using the English timer poster.', error)
     } finally {
-      clearTimeout(timeout)
-      start()
+      delete device.dataset.initializing
+      document.documentElement.classList.remove('preparing-cover')
     }
   }
   begin()

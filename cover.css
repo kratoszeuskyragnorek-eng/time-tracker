@@ -108,18 +108,27 @@
 .timer-display canvas { border-radius:60px }
 .timer-display button {
   position:absolute;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent;
+}
+/* Include the exposed left rail, leaving the space around the phone inert. */
+.nudge {
+  inset:-16px -17px -23px -46px;
+  border-radius:76px;
+}
+.timer-control {
+  z-index:1;
   left:98px;
   top:620px;
   width:148px;
   height:49px;
   border-radius:99px;
-  touch-action:manipulation;
 }
 .timer-display button:enabled { pointer-events:auto }
-.timer-display button::before { content:""; position:absolute; inset:-14px -7px }
+.timer-control::before { content:""; position:absolute; inset:-14px -7px }
 .timer-display button:focus-visible { outline:4px solid white; outline-offset:3px }
 @media (hover:hover) {
-  .timer-display button:enabled:hover { background:#ffffff19 }
+  .timer-control:enabled:hover { background:#ffffff19 }
 }
 
 @media (max-aspect-ratio:11/10) {
@@ -155,18 +164,18 @@
   .cover nav { animation:nav-in .75s .2s cubic-bezier(.16,1,.3,1) both }
   .cover nav a { transition:background .22s, color .22s }
   .device { animation:phone-in 1.94s .12s cubic-bezier(.19,.82,.22,1.04) both }
-  .device:not(.rendering) .handset {
-    animation:hover-phone 4.4s 1.8s ease-in-out infinite, tilt-phone 7.3s 1.8s ease-in-out infinite;
-  }
   .headline-row { animation:words-in 1s .69s cubic-bezier(.16,1,.3,1) both }
   .headline-row:last-child { animation-delay:.81s }
-  @keyframes hover-phone {
-    25% { translate:0 -1.85% }
-    75% { translate:0 1.85% }
-  }
-  @keyframes tilt-phone {
-    25% { transform:perspective(1200px) rotateY(6deg) rotateX(-2deg) rotateZ(1.7deg) }
-    75% { transform:perspective(1200px) rotateY(-6deg) rotateX(2deg) rotateZ(-1.7deg) }
+  .preparing-cover :is(.device, .headline-row, .cover-wave) { animation-play-state:paused }
+  .device.fallback .handset { transform-style:preserve-3d }
+  .device.fallback .handset img { backface-visibility:hidden }
+  .device.fallback .handset::before {
+    content:"";
+    position:absolute;
+    inset:0;
+    background:url(media/phone-back.webp) center / contain no-repeat;
+    transform:rotateY(180deg);
+    backface-visibility:hidden;
   }
   @keyframes phone-in {
     from { transform:translateY(calc(50% + 50svh)) }

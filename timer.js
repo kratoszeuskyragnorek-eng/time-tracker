@@ -7,7 +7,7 @@ class TimerDisplay {
     this.canvas = element.querySelector('canvas')
     this.ctx = this.canvas.getContext('2d')
     this.ctx.scale(this.canvas.width / 391, this.canvas.height / 847)
-    this.button = element.querySelector('button')
+    this.button = element.querySelector('.timer-control')
     this.readout = element.querySelector('[role=timer]')
     this.base = 7 * 60 + 34
     this.started = performance.now()
