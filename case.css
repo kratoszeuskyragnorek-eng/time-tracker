@@ -104,11 +104,12 @@ section, header, .research, .product, .pos, .lighting { position:relative }
 .product { background:linear-gradient(transparent calc(560*var(--u)),#fff calc(560*var(--u))); color:black; isolation:isolate }
 .product:before { content:""; position:absolute; inset:0 0 auto; height:calc(560*var(--u)); background:#000; z-index:-1 }
 h2 { font-size:calc(78*var(--u)); line-height:1.182; letter-spacing:-.028em; font-weight:800; text-align:center }
+h2 > :is(span, em) { display:inline-block }
 em { font-style:normal; color:var(--accent) }
 .intro { text-align:center }
 .intro p { margin:calc(30*var(--u)) auto 0; color:#c8c9df; font-size:calc(22*var(--u)); line-height:1.323 }
 .overview { height:calc(787*var(--u)); padding-top:calc(110*var(--u)) }
-.research :is(.overview h2, #benchmark h2, .intro em, .persona em) {
+.research :is(.overview h2 span, #benchmark h2 span, .intro em, .persona em) {
   background:linear-gradient(112deg,#c3a4ff,#ae81ed 46%,#dba5f7);
   background-clip:text;
   color:transparent;
@@ -318,7 +319,8 @@ td img { width:2.85em; margin:auto }
 
 /* Flow and type specimen */
 #flow, #fonts, #screens { font-family:Geologica,sans-serif; font-variation-settings:"CRSV" 0,"SHRP" 0 }
-.display-title, .sample { color:transparent; background:linear-gradient(178.63deg,#717171 -219.5%,white 95.12%); background-clip:text; font-size:calc(337.98*var(--u)); font-weight:400; line-height:1.25; white-space:nowrap; letter-spacing:0; text-align:left; position:relative; left:calc(-30*var(--u)); opacity:.61 }
+.display-title, .sample { font-size:calc(337.98*var(--u)); font-weight:400; line-height:1.25; white-space:nowrap; letter-spacing:0; text-align:left; position:relative; left:calc(-30*var(--u)); opacity:.61 }
+.display-title > span, .sample { color:transparent; background-image:linear-gradient(178.63deg,#717171 -219.5%,white 95.12%); background-clip:text }
 #flow { height:calc(2976*var(--u)) }
 .flow-chart { position:absolute; width:100%; top:calc(424*var(--u)); height:calc(2385*var(--u)) }
 .flow-chart a { display:grid; place-items:center; background:white; border:1px solid #e2e0ea; border-radius:calc(18*var(--u)); font-size:calc(22*var(--u)); color:#282638; font-weight:500; text-align:center }
@@ -332,7 +334,8 @@ td img { width:2.85em; margin:auto }
 .flow-chart a:is(:hover,:focus-visible) { box-shadow:0 6px 28px #4339a52a; border-color:var(--violet) }
 .phone-bottom { mask:linear-gradient(transparent 10%,black 35%); pointer-events:none; z-index:1 }
 #fonts { height:calc(2929*var(--u)) }
-#fonts h2 { left:calc(-62*var(--u)); font-size:calc(611.7*var(--u)); background-image:linear-gradient(181deg,#717171 -238%,#fff 84.1%); opacity:.5 }
+#fonts h2 { left:calc(-62*var(--u)); font-size:calc(611.7*var(--u)); opacity:.5 }
+#fonts h2 > span { background-image:linear-gradient(181deg,#717171 -238%,#fff 84.1%) }
 .type-specimen { position:absolute; top:calc(554*var(--u)); left:48.4%; transform:translateX(-50%); text-align:center }
 .type-specimen h3 { font-size:calc(254.41*var(--u)); font-weight:200; line-height:1.25 }
 .weights { display:flex; justify-content:center; gap:calc(40.75*var(--u)); margin-top:calc(24*var(--u)) }
@@ -352,7 +355,8 @@ td img { width:2.85em; margin:auto }
 .palette li:nth-child(2)::after { background:linear-gradient(#544ce5,#fff0 88%) }
 .palette li:nth-child(3)::after { background:linear-gradient(#2a2a2a,#fff0 89%) }
 .palette li:nth-child(4)::after { background:linear-gradient(#d9d9d9 40%,#fff0 84.3%) }
-#screens h2 { font-size:calc(435.56*var(--u)); left:calc(-33*var(--u)); background-image:linear-gradient(178.62deg,#717171 -225.93%,white 85.95%); opacity:.75; line-height:1.226 }
+#screens h2 { font-size:calc(435.56*var(--u)); left:calc(-33*var(--u)); opacity:.75; line-height:1.226 }
+#screens h2 > span { background-image:linear-gradient(178.62deg,#717171 -225.93%,white 85.95%) }
 .theme { height:calc(5497*var(--u)); position:relative }
 .theme h3 { position:absolute; top:calc(113*var(--u)); width:100%; display:flex; align-items:center; justify-content:center; gap:calc(42*var(--u)); font-weight:500; font-size:calc(75.53*var(--u)); line-height:.97; color:var(--violet); padding-left:3.3% }
 .theme h3 span { display:grid; place-items:center; width:2.03em; aspect-ratio:1; background:var(--violet); border-radius:.315em; box-shadow:-1px 5px 5px #0002 }
@@ -511,7 +515,7 @@ dialog button:hover { color:white; background:#544ce5 }
     transition-delay:calc(var(--i,0)*65ms);
   }
   .enter.pending { opacity:0; translate:0 20px }
-  :is(h2,h3,.name).pending { filter:blur(6px); translate:0 .45em }
+  :is(h3,.name).pending { filter:blur(6px); translate:0 .45em }
   [data-in="lift"].pending, .screen.pending { translate:0 min(6vw,78px); scale:.965 }
   .bloom.pending, [data-in="scale"].pending { translate:none; scale:.86 }
   .hands.pending { translate:none; rotate:-106deg }
@@ -528,6 +532,34 @@ dialog button:hover { color:white; background:#544ce5 }
   }
   dialog[open] { animation:open .24s ease }
   @keyframes open { from { opacity:0 } }
+}
+/* Keep the heading box still. Each word rises into focus on its own beat. */
+@media screen and (prefers-reduced-motion:no-preference) {
+  h2.enter { transition:opacity .2s ease }
+  h2.enter.pending { translate:none }
+  h2.pending > * { opacity:0 }
+  h2.enter:not(.pending) > * {
+    --rise:title-rise .68s cubic-bezier(.2,.72,.24,1) var(--beat,0s) backwards;
+    animation:var(--rise);
+  }
+  h2 > :nth-child(2) { --beat:.19s }
+  h2.enter:not(.pending) > :is(em, :only-child), .display-title.enter:not(.pending) > :last-child {
+    --softness:.1em;
+    animation:var(--rise), title-glow 1.55s ease-in-out var(--beat,0s) backwards;
+  }
+  .display-title { --glow:#7565ff42; --bloom:transparent }
+  @keyframes title-rise {
+    from { opacity:0; transform:translateY(min(.52em,54px)); filter:blur(min(var(--softness,.055em),9px)) }
+    to { opacity:1; transform:translateY(0); filter:blur(0) }
+  }
+  @keyframes title-glow {
+    0%, 100% { text-shadow:none }
+    29%, 48% {
+      text-shadow:0 0 min(.21em,20px) var(--glow,#99a1ff9c),
+                  0 0 min(.7em,56px) var(--glow,#866bffb3),
+                  0 0 min(1.35em,98px) var(--bloom,#7762ff99);
+    }
+  }
 }
 @media print {
   .enter.pending { opacity:1; translate:none; scale:1; filter:none; clip-path:none }
