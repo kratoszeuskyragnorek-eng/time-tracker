@@ -110,7 +110,7 @@ em { font-style:normal; color:var(--accent) }
 .intro p { margin:calc(30*var(--u)) auto 0; color:#c8c9df; font-size:calc(22*var(--u)); line-height:1.323 }
 .overview { height:calc(787*var(--u)); padding-top:calc(110*var(--u)) }
 .research :is(.overview h2 span, #benchmark h2 span, .intro em, .persona em) {
-  background:linear-gradient(112deg,#c3a4ff,#ae81ed 46%,#dba5f7);
+  background-image:linear-gradient(112deg,#c3a4ff,#ae81ed 46%,#dba5f7);
   background-clip:text;
   color:transparent;
 }
@@ -533,23 +533,38 @@ dialog button:hover { color:white; background:#544ce5 }
   dialog[open] { animation:open .24s ease }
   @keyframes open { from { opacity:0 } }
 }
-/* Keep the heading box still. Each word rises into focus on its own beat. */
+/* Keep the text, wrapping and selection frame still under the moving letters. */
 @media screen and (prefers-reduced-motion:no-preference) {
   h2.enter { transition:opacity .2s ease }
   h2.enter.pending { translate:none }
   h2.pending > * { opacity:0 }
-  h2.enter:not(.pending) > * {
-    --rise:title-rise .68s cubic-bezier(.2,.72,.24,1) var(--beat,0s) backwards;
+  h2.letter-reveal > * {
+    position:relative;
+    color:transparent;
+    background-size:0 0;
+  }
+  .letter-reveal i {
+    position:absolute;
+    top:0;
+    left:var(--x);
+    font:inherit;
+    color:var(--ink);
+    background-image:inherit;
+    background-size:var(--word-width) 100%;
+    background-position:calc(-1 * var(--x)) 0;
+    background-clip:text;
+    pointer-events:none;
+    --rise:title-rise .68s cubic-bezier(.2,.66,.23,1) var(--delay) backwards;
     animation:var(--rise);
   }
-  h2 > :nth-child(2) { --beat:.19s }
-  h2.enter:not(.pending) > :is(em, :only-child), .display-title.enter:not(.pending) > :last-child {
+  .letter-reveal i::before { content:attr(data-char) }
+  .letter-reveal > :is(em, :only-child) i, .display-title.letter-reveal > :last-child i {
     --softness:.1em;
-    animation:var(--rise), title-glow 1.55s ease-in-out var(--beat,0s) backwards;
+    animation:var(--rise), title-glow 1.24s ease-in-out var(--delay) backwards;
   }
   .display-title { --glow:#7565ff42; --bloom:transparent }
   @keyframes title-rise {
-    from { opacity:0; transform:translateY(min(.52em,54px)); filter:blur(min(var(--softness,.055em),9px)) }
+    from { opacity:0; transform:translateY(min(.46em,48px)); filter:blur(min(var(--softness,.065em),9px)) }
     to { opacity:1; transform:translateY(0); filter:blur(0) }
   }
   @keyframes title-glow {

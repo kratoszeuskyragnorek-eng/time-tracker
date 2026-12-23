@@ -96,9 +96,52 @@
   const elements = document.querySelectorAll(
     '[data-in], [data-lines], .bloom, .hands, .sweep, .branch, .phone-bottom, .screen, .active-bg, .idle-bg, .fabric > img'
   )
+  function revealTitle(title) {
+    // Measure the typeset words first. The original text stays in the layout
+    // and accessibility tree while the letters move over their exact positions.
+    const range = document.createRange()
+    const step = Math.min(42, 560 / (title.textContent.length - 1))
+    let index = 0
+    const words = Array.from(title.children, word => {
+      const {left, width} = word.getBoundingClientRect()
+      const style = getComputedStyle(word)
+      const em = parseFloat(style.fontSize)
+      const text = word.firstChild
+      const letters = Array.from(text.data, (char, i) => {
+        range.setStart(text, i)
+        range.setEnd(text, i + 1)
+        const letter = document.createElement('i')
+        letter.setAttribute('aria-hidden', 'true')
+        letter.dataset.char = char
+        letter.style.setProperty('--x', (range.getBoundingClientRect().left - left) / em + 'em')
+        letter.style.setProperty('--delay', index++ * step + 'ms')
+        return letter
+      })
+      index++ // One extra beat for the existing space between words.
+      return {word, letters, color:style.color, width:width / em}
+    })
+    for (const {word, letters, color, width} of words) {
+      word.style.setProperty('--ink', color)
+      word.style.setProperty('--word-width', width + 'em')
+      word.append(...letters)
+    }
+    title.classList.add('letter-reveal')
+    const effects = title.getAnimations({subtree:true})
+    Promise.allSettled(effects.map(effect => effect.finished)).then(() => {
+      title.classList.remove('letter-reveal')
+      for (const {word, letters} of words) {
+        letters.forEach(letter => letter.remove())
+        word.style.removeProperty('--word-width')
+        word.style.removeProperty('--ink')
+      }
+    })
+  }
   function reveal(element) {
     observer.unobserve(element)
     element.classList.remove('pending')
+    if (element.matches('h2[data-in]') && element.getAnimations && element.getBoundingClientRect().bottom > 0) {
+      revealTitle(element)
+    }
   }
   const observer = new IntersectionObserver(entries => {
     for (const entry of entries) {
